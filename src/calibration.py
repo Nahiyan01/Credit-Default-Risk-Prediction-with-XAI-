@@ -1,136 +1,117 @@
-"""
-Probability Calibration and Uncertainty Quantification Module.
-Implements Platt scaling (sigmoid calibration) via CalibratedClassifierCV and defines
-a multi-tier human-in-the-loop underwriting triage system based on predictive uncertainty.
-"""
+"""Platt scaling, decision threshold and the three-tier triage policy."""
 
-from typing import Dict, Any, Tuple
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
+from sklearn.base import clone
 from sklearn.calibration import CalibratedClassifierCV, calibration_curve
 from sklearn.metrics import brier_score_loss
+from sklearn.model_selection import StratifiedKFold, cross_val_predict
 
-from src.config import AUTO_APPROVE_THRESHOLD, AUTO_DECLINE_THRESHOLD, RANDOM_STATE
+from src.config import (
+    COST_FALSE_NEGATIVE,
+    COST_FALSE_POSITIVE,
+    MAX_DEFAULT_RATE_AUTO_APPROVE,
+    MIN_DEFAULT_RATE_AUTO_DECLINE,
+    MIN_TIER_SIZE,
+    RANDOM_STATE,
+)
+
+APPROVE, REVIEW, DECLINE = "Auto-Approve", "Human Review", "Auto-Decline"
 
 
-def calibrate_model(
-    model: Any,
-    X_train: pd.DataFrame,
-    y_train: pd.Series,
-    method: str = "sigmoid",
-    cv: int = 5
-) -> CalibratedClassifierCV:
+def _cv():
+    return StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
+
+
+def calibrate(pipeline, X_train, y_train) -> CalibratedClassifierCV:
+    """Platt scaling fitted on out-of-fold predictions.
+
+    ensemble=False keeps a single underlying model (refitted on all training data), so the
+    model explained by SHAP is the same one that makes the decision.
     """
-    Applies Platt scaling (method='sigmoid') using cross-validation on the training set.
-    """
-    calibrated_clf = CalibratedClassifierCV(
-        estimator=model,
-        method=method,
-        cv=cv
-    )
-    calibrated_clf.fit(X_train, y_train)
-    return calibrated_clf
+    return CalibratedClassifierCV(
+        clone(pipeline), method="sigmoid", cv=_cv(), ensemble=False
+    ).fit(X_train, y_train)
 
 
-def compute_calibration_metrics(
-    y_true: np.ndarray,
-    prob_uncalibrated: np.ndarray,
-    prob_calibrated: np.ndarray
-) -> Dict[str, float]:
-    """
-    Computes Brier Score loss before and after calibration.
-    Lower Brier score indicates better probability calibration.
-    """
-    bs_uncal = brier_score_loss(y_true, prob_uncalibrated)
-    bs_cal = brier_score_loss(y_true, prob_calibrated)
-    return {
-        "brier_score_uncalibrated": float(bs_uncal),
-        "brier_score_calibrated": float(bs_cal),
-        "improvement_pct": float((bs_uncal - bs_cal) / bs_uncal * 100)
-    }
+def base_pipeline(calibrated: CalibratedClassifierCV):
+    """The single fitted pipeline inside a model returned by calibrate()."""
+    return calibrated.calibrated_classifiers_[0].estimator
 
 
-def triage_loan_applications(
-    probabilities: np.ndarray,
-    auto_approve_th: float = AUTO_APPROVE_THRESHOLD,
-    auto_decline_th: float = AUTO_DECLINE_THRESHOLD
-) -> pd.DataFrame:
-    """
-    Categorizes loan applicants into 3 operational tiers:
-      - Tier 1: Auto-Approve (Low Risk: P(Default) < auto_approve_th)
-      - Tier 2: Human Underwriter Review (High Uncertainty: auto_approve_th <= P <= auto_decline_th)
-      - Tier 3: Auto-Decline (High Risk: P(Default) > auto_decline_th)
-
-    Returns:
-        DataFrame with columns: ['default_prob', 'triage_decision', 'uncertainty_score']
-    """
-    decisions = []
-    uncertainties = []
-
-    for p in probabilities:
-        # Distance to maximum uncertainty (0.50): uncertainty = 1 - 2 * |p - 0.5|
-        unc = float(1.0 - 2.0 * abs(p - 0.5))
-        uncertainties.append(unc)
-
-        if p < auto_approve_th:
-            decisions.append("Auto-Approve")
-        elif p > auto_decline_th:
-            decisions.append("Auto-Decline")
-        else:
-            decisions.append("Human Underwriter Review")
-
-    df_triage = pd.DataFrame({
-        "default_probability": probabilities,
-        "triage_decision": decisions,
-        "uncertainty_score": uncertainties
-    })
-    return df_triage
+def out_of_fold_probabilities(calibrated, X_train, y_train) -> np.ndarray:
+    """Calibrated probabilities for training rows, each from a model that never saw the row."""
+    return cross_val_predict(
+        clone(calibrated), X_train, y_train, cv=_cv(), method="predict_proba", n_jobs=-1
+    )[:, 1]
 
 
-def plot_calibration_curves(
-    uncalibrated_model: Any,
-    calibrated_model: Any,
-    X_test: pd.DataFrame,
-    y_test: pd.Series,
-    model_name: str,
-    save_path: str
-):
-    """
-    Generates and saves a reliability curve comparing uncalibrated vs Platt-calibrated models.
-    """
-    prob_uncal = uncalibrated_model.predict_proba(X_test)[:, 1]
-    prob_cal = calibrated_model.predict_proba(X_test)[:, 1]
+def cost_threshold() -> float:
+    """Threshold minimising expected cost when the probabilities are calibrated."""
+    return COST_FALSE_POSITIVE / (COST_FALSE_POSITIVE + COST_FALSE_NEGATIVE)
 
-    fraction_of_pos_uncal, mean_predicted_value_uncal = calibration_curve(y_test, prob_uncal, n_bins=10)
-    fraction_of_pos_cal, mean_predicted_value_cal = calibration_curve(y_test, prob_cal, n_bins=10)
 
-    bs_uncal = brier_score_loss(y_test, prob_uncal)
-    bs_cal = brier_score_loss(y_test, prob_cal)
+def derive_triage_cutoffs(y_true, prob) -> tuple[float, float]:
+    """Find (approve below, decline at or above) cutoffs that meet the config targets."""
+    y_true, prob = np.asarray(y_true), np.asarray(prob)
+    grid = np.round(np.arange(0.01, 1.0, 0.01), 2)
+    approve = [
+        t for t in grid
+        if (prob < t).sum() >= MIN_TIER_SIZE
+        and y_true[prob < t].mean() <= MAX_DEFAULT_RATE_AUTO_APPROVE
+    ]
+    decline = [
+        t for t in grid
+        if (prob >= t).sum() >= MIN_TIER_SIZE
+        and y_true[prob >= t].mean() >= MIN_DEFAULT_RATE_AUTO_DECLINE
+    ]
+    # If no cutoff meets a target, nobody is decided automatically on that side.
+    low = float(max(approve)) if approve else 0.0
+    high = float(min(decline)) if decline else 1.01
+    return low, max(low, high)
 
-    plt.figure(figsize=(8, 6))
-    plt.plot([0, 1], [0, 1], "k--", label="Perfectly Calibrated (Ideal)", alpha=0.7)
-    plt.plot(
-        mean_predicted_value_uncal,
-        fraction_of_pos_uncal,
-        "s-",
-        color="#d9534f",
-        label=f"Uncalibrated {model_name} (Brier={bs_uncal:.4f})"
-    )
-    plt.plot(
-        mean_predicted_value_cal,
-        fraction_of_pos_cal,
-        "o-",
-        color="#2b5b84",
-        label=f"Platt Calibrated (Brier={bs_cal:.4f})"
-    )
 
-    plt.title(f"Reliability Diagram: Platt Calibration ({model_name})", fontsize=13, fontweight="bold")
-    plt.xlabel("Mean Predicted Default Probability", fontsize=11)
-    plt.ylabel("Fraction of True Defaults (Empirical)", fontsize=11)
-    plt.legend(loc="lower right", frameon=True)
-    plt.grid(True, linestyle=":", alpha=0.6)
-    plt.tight_layout()
-    plt.savefig(save_path, dpi=300)
-    plt.close()
+def triage(prob, low: float, high: float) -> np.ndarray:
+    prob = np.asarray(prob)
+    return np.select([prob < low, prob >= high], [APPROVE, DECLINE], default=REVIEW)
 
+
+def triage_summary(y_true, tiers) -> pd.DataFrame:
+    """Number of applicants and observed default rate in each tier."""
+    df = pd.DataFrame({"tier": tiers, "default": np.asarray(y_true)})
+    out = df.groupby("tier")["default"].agg(applicants="size", defaults="sum", default_rate="mean")
+    out.insert(1, "share", out["applicants"] / len(df))
+    return out.reindex([APPROVE, REVIEW, DECLINE]).dropna(how="all")
+
+
+def plot_reliability(y_true, prob_raw, prob_cal, title, save_path=None):
+    fig, ax = plt.subplots(figsize=(7, 5.5))
+    ax.plot([0, 1], [0, 1], "k--", alpha=0.6, label="Perfect calibration")
+    for prob, label, color in [(prob_raw, "Before", "#d9534f"), (prob_cal, "After", "#2b5b84")]:
+        observed, predicted = calibration_curve(y_true, prob, n_bins=6, strategy="quantile")
+        brier = brier_score_loss(y_true, prob)
+        ax.plot(predicted, observed, "o-", color=color, label=f"{label} Platt scaling (Brier {brier:.3f})")
+    ax.set(title=title, xlabel="Mean predicted default probability", ylabel="Observed default rate")
+    ax.legend(loc="upper left")
+    fig.tight_layout()
+    if save_path:
+        fig.savefig(save_path, dpi=150)
+    return fig
+
+
+def plot_triage(y_true, prob, low, high, save_path=None):
+    y_true, prob = np.asarray(y_true), np.asarray(prob)
+    fig, ax = plt.subplots(figsize=(8, 4.5))
+    ax.hist([prob[y_true == 0], prob[y_true == 1]], bins=np.linspace(0, 1, 21), stacked=True,
+            color=["#2b5b84", "#d9534f"], label=["Repaid", "Defaulted"])
+    ax.axvline(low, color="k", ls="--", label=f"Auto-approve below {low:.2f}")
+    if high <= 1:
+        ax.axvline(high, color="k", ls=":", label=f"Auto-decline from {high:.2f}")
+    ax.set(title="Test applicants by calibrated risk", xlabel="Calibrated default probability",
+           ylabel="Applicants")
+    ax.legend()
+    fig.tight_layout()
+    if save_path:
+        fig.savefig(save_path, dpi=150)
+    return fig

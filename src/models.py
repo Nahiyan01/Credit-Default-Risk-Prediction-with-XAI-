@@ -1,127 +1,100 @@
-"""
-Model definitions, hyperparameter tuning, and cross-validation module.
-Defines Baseline Logistic Regression, Random Forest, XGBoost, and LightGBM models,
-with support for class weighting and SMOTE training.
+"""Model definitions and hyperparameter tuning.
+
+Every model is tuned under three imbalance strategies: "none", "class_weight" and "smote".
 """
 
-from typing import Dict, Any, Tuple
-import numpy as np
-from sklearn.linear_model import LogisticRegression
-from sklearn.ensemble import RandomForestClassifier
-from xgboost import XGBClassifier
+import pandas as pd
 from lightgbm import LGBMClassifier
-from sklearn.model_selection import StratifiedKFold, GridSearchCV
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import GridSearchCV, RepeatedStratifiedKFold
+from xgboost import XGBClassifier
 
 from src.config import RANDOM_STATE
-from src.preprocessing import calculate_scale_pos_weight
+from src.preprocessing import make_pipeline
+
+STRATEGIES = ["none", "class_weight", "smote"]
+TREE_MODELS = ["Random Forest", "XGBoost", "LightGBM"]
+
+PARAM_GRIDS = {
+    "Logistic Regression": {"model__C": [0.01, 0.03, 0.1, 0.3, 1, 3]},
+    "Random Forest": {"model__max_depth": [5, 8, None], "model__min_samples_leaf": [1, 3, 5]},
+    "XGBoost": {
+        "model__max_depth": [2, 3, 4],
+        "model__learning_rate": [0.03, 0.1],
+        "model__n_estimators": [100, 300],
+    },
+    "LightGBM": {
+        "model__num_leaves": [4, 8, 15],
+        "model__learning_rate": [0.03, 0.1],
+        "model__n_estimators": [100, 300],
+    },
+}
 
 
-def get_model_definitions(y_train: np.ndarray) -> Dict[str, Tuple[Any, Dict[str, list]]]:
-    """
-    Returns dictionary of models and their respective hyperparameter search grids.
-    Incorporates class-weighted loss to counter target imbalance.
-    """
-    scale_pos = calculate_scale_pos_weight(y_train)
-
-    models_and_grids = {
-        "Logistic_Regression": (
-            LogisticRegression(
-                max_iter=1000,
-                class_weight="balanced",
-                random_state=RANDOM_STATE
-            ),
-            {
-                "C": [0.01, 0.1, 0.5, 1.0, 2.0, 10.0],
-                "solver": ["lbfgs"]
-            }
-        ),
-        "Random_Forest": (
-            RandomForestClassifier(
-                class_weight="balanced",
-                random_state=RANDOM_STATE,
-                n_jobs=-1
-            ),
-            {
-                "n_estimators": [100, 200],
-                "max_depth": [5, 8, 12, None],
-                "min_samples_split": [2, 5, 10],
-                "min_samples_leaf": [1, 2, 4]
-            }
-        ),
-        "XGBoost": (
-            XGBClassifier(
-                scale_pos_weight=scale_pos,
-                eval_metric="logloss",
-                random_state=RANDOM_STATE,
-                n_jobs=-1
-            ),
-            {
-                "n_estimators": [100, 200],
-                "max_depth": [3, 4, 6],
-                "learning_rate": [0.01, 0.05, 0.1],
-                "subsample": [0.8, 1.0],
-                "colsample_bytree": [0.8, 1.0]
-            }
-        ),
-        "LightGBM": (
-            LGBMClassifier(
-                scale_pos_weight=scale_pos,
-                random_state=RANDOM_STATE,
-                verbosity=-1,
-                n_jobs=-1
-            ),
-            {
-                "n_estimators": [100, 200],
-                "max_depth": [3, 5, 8],
-                "learning_rate": [0.01, 0.05, 0.1],
-                "num_leaves": [15, 31, 63],
-                "subsample": [0.8, 1.0]
-            }
+def build_classifier(name: str, weighted: bool, pos_weight: float):
+    """Create an untuned classifier, with class-weighted loss if requested."""
+    class_weight = "balanced" if weighted else None
+    scale = pos_weight if weighted else 1.0
+    if name == "Logistic Regression":
+        return LogisticRegression(max_iter=2000, class_weight=class_weight)
+    if name == "Random Forest":
+        return RandomForestClassifier(
+            n_estimators=300, class_weight=class_weight, random_state=RANDOM_STATE, n_jobs=1
         )
-    }
-
-    return models_and_grids
-
-
-def tune_and_train_models(
-    X_train,
-    y_train,
-    cv_splits: int = 5,
-    scoring: str = "roc_auc"
-) -> Dict[str, Dict[str, Any]]:
-    """
-    Executes GridSearchCV across all candidate architectures using Stratified K-Fold CV.
-
-    Returns:
-        Dictionary mapping model_name -> {
-            'best_estimator': fitted_model,
-            'best_params': dict,
-            'best_cv_score': float,
-            'cv_results': dict
-        }
-    """
-    cv = StratifiedKFold(n_splits=cv_splits, shuffle=True, random_state=RANDOM_STATE)
-    models_and_grids = get_model_definitions(y_train)
-    results = {}
-
-    for name, (base_model, param_grid) in models_and_grids.items():
-        print(f"--> Tuning and training: {name} (scoring={scoring})...")
-        grid = GridSearchCV(
-            estimator=base_model,
-            param_grid=param_grid,
-            scoring=scoring,
-            cv=cv,
-            n_jobs=-1,
-            refit=True
+    if name == "XGBoost":
+        return XGBClassifier(
+            subsample=0.8, colsample_bytree=0.6, scale_pos_weight=scale,
+            eval_metric="logloss", random_state=RANDOM_STATE, n_jobs=1,
         )
-        grid.fit(X_train, y_train)
+    if name == "LightGBM":
+        return LGBMClassifier(
+            subsample=0.8, subsample_freq=1, colsample_bytree=0.6, scale_pos_weight=scale,
+            random_state=RANDOM_STATE, n_jobs=1, verbosity=-1,
+        )
+    raise ValueError(f"Unknown model: {name}")
 
-        results[name] = {
-            "best_estimator": grid.best_estimator_,
-            "best_params": grid.best_params_,
-            "best_cv_score": float(grid.best_score_),
-            "cv_results": grid.cv_results_
-        }
-        print(f"    Completed {name}: Best CV {scoring.upper()} = {grid.best_score_:.4f}")
 
-    return results
+def tune_models(X_train, y_train, n_splits=5, n_repeats=3):
+    """Grid-search every model x imbalance strategy on the training set only.
+
+    Returns (summary table sorted by CV ROC-AUC, {(model, strategy): fitted pipeline}).
+    """
+    cv = RepeatedStratifiedKFold(n_splits=n_splits, n_repeats=n_repeats, random_state=RANDOM_STATE)
+    pos_weight = float((y_train == 0).sum() / (y_train == 1).sum())
+    rows, fitted = [], {}
+    for name, grid in PARAM_GRIDS.items():
+        for strategy in STRATEGIES:
+            classifier = build_classifier(name, strategy == "class_weight", pos_weight)
+            search = GridSearchCV(
+                make_pipeline(classifier, smote=(strategy == "smote")),
+                grid,
+                scoring={"roc_auc": "roc_auc", "pr_auc": "average_precision"},
+                refit="roc_auc",
+                cv=cv,
+                n_jobs=-1,
+            ).fit(X_train, y_train)
+            best, res = search.best_index_, search.cv_results_
+            fitted[(name, strategy)] = search.best_estimator_
+            rows.append({
+                "Model": name,
+                "Imbalance strategy": strategy,
+                "CV ROC-AUC": res["mean_test_roc_auc"][best],
+                "CV ROC-AUC std": res["std_test_roc_auc"][best],
+                "CV PR-AUC": res["mean_test_pr_auc"][best],
+                "Best params": {k.removeprefix("model__"): v for k, v in search.best_params_.items()},
+            })
+    table = pd.DataFrame(rows).sort_values("CV ROC-AUC", ascending=False).reset_index(drop=True)
+    return table, fitted
+
+
+def best_strategy_per_model(cv_table: pd.DataFrame) -> dict[str, str]:
+    """For each model, the imbalance strategy with the highest CV ROC-AUC."""
+    best = cv_table.drop_duplicates("Model")  # the table is sorted by CV ROC-AUC
+    return dict(zip(best["Model"], best["Imbalance strategy"]))
+
+
+def select_champion(cv_table: pd.DataFrame) -> tuple[str, str]:
+    """Best tree ensemble by CV ROC-AUC. The test set plays no part in this choice."""
+    row = cv_table[cv_table["Model"].isin(TREE_MODELS)].iloc[0]
+    return row["Model"], row["Imbalance strategy"]

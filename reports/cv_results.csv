@@ -1,0 +1,13 @@
+Model,Imbalance strategy,CV ROC-AUC,CV ROC-AUC std,CV PR-AUC,Best params
+XGBoost,none,0.7958953373015873,0.03537888835913436,0.6306251762174486,"{'learning_rate': 0.03, 'max_depth': 4, 'n_estimators': 300}"
+LightGBM,class_weight,0.794655257936508,0.03571108633845297,0.6249512553660626,"{'learning_rate': 0.03, 'n_estimators': 100, 'num_leaves': 15}"
+XGBoost,class_weight,0.7946180555555554,0.03570284328796896,0.6357101399981211,"{'learning_rate': 0.03, 'max_depth': 4, 'n_estimators': 300}"
+LightGBM,none,0.7937872023809525,0.033234437002522293,0.6287016074608509,"{'learning_rate': 0.03, 'n_estimators': 300, 'num_leaves': 8}"
+Random Forest,class_weight,0.7905257936507937,0.03855836501917501,0.6221981790249591,"{'max_depth': 8, 'min_samples_leaf': 5}"
+Random Forest,smote,0.7902901785714286,0.03588084302010382,0.6191541911043026,"{'max_depth': None, 'min_samples_leaf': 3}"
+LightGBM,smote,0.7893229166666668,0.03335173568171232,0.6337292124957242,"{'learning_rate': 0.03, 'n_estimators': 300, 'num_leaves': 8}"
+Random Forest,none,0.7891121031746031,0.03775656591189678,0.6248303404146193,"{'max_depth': None, 'min_samples_leaf': 3}"
+XGBoost,smote,0.7882936507936509,0.03550634598876192,0.6214186089229815,"{'learning_rate': 0.03, 'max_depth': 4, 'n_estimators': 300}"
+Logistic Regression,class_weight,0.7786334325396826,0.04364091769704571,0.5954748518224023,{'C': 0.03}
+Logistic Regression,none,0.7779761904761904,0.04321852543331071,0.5963595055380001,{'C': 0.03}
+Logistic Regression,smote,0.7672619047619048,0.04476330271518381,0.6043684699134932,{'C': 0.1}

@@ -1,44 +1,37 @@
-"""
-Configuration module for Credit Default Risk Prediction project.
-Defines dataset paths, feature groupings, random seeds, and regulatory reason mappings.
-"""
+"""Project configuration: paths, feature groups, decision policy and reason texts."""
 
 import os
 from pathlib import Path
 
-# Paths
-BASE_DIR = Path(__file__).resolve().parent.parent
-CACHE_DIR = BASE_DIR / ".cache"
-CACHE_DIR.mkdir(parents=True, exist_ok=True)
-os.environ["MPLCONFIGDIR"] = str(CACHE_DIR)
+# Tells joblib the core count, which it cannot detect on some Windows versions.
+os.environ.setdefault("LOKY_MAX_CPU_COUNT", str(os.cpu_count() or 1))
 
-DATA_DIR = BASE_DIR / "data"
-RAW_DATA_PATH = DATA_DIR / "german_credit_data.csv"
+# --- Paths -------------------------------------------------------------------
+BASE_DIR = Path(__file__).resolve().parent.parent
+RAW_DATA_PATH = BASE_DIR / "data" / "german_credit_data.csv"
 REPORTS_DIR = BASE_DIR / "reports"
 FIGURES_DIR = REPORTS_DIR / "figures"
-MODELS_DIR = BASE_DIR / "models"
+FIGURES_DIR.mkdir(parents=True, exist_ok=True)
 
-# Ensure directories exist
-for p in [DATA_DIR, REPORTS_DIR, FIGURES_DIR, MODELS_DIR]:
-    p.mkdir(parents=True, exist_ok=True)
-
-# Random Seed for Reproducibility
 RANDOM_STATE = 42
 
-# Target Definition: 1 = Default (bad), 0 = Non-default (good)
+# --- Target: 1 = default ("bad"), 0 = creditworthy ("good") --------------------
 TARGET_COLUMN = "class"
 POSITIVE_LABEL = "bad"
 NEGATIVE_LABEL = "good"
 
-# Feature Categorization
+# --- Features ------------------------------------------------------------------
+# Sex/marital status, foreign-worker status and age are legally sensitive in lending.
+# They are kept out of the model and used only for the fairness audit and the ablation.
+SENSITIVE_FEATURES = ["age", "personal_status", "foreign_worker"]
+
 NUMERICAL_FEATURES = [
     "duration",
     "credit_amount",
     "installment_commitment",
     "residence_since",
-    "age",
     "existing_credits",
-    "num_dependents"
+    "num_dependents",
 ]
 
 CATEGORICAL_FEATURES = [
@@ -47,36 +40,65 @@ CATEGORICAL_FEATURES = [
     "purpose",
     "savings_status",
     "employment",
-    "personal_status",
     "other_parties",
     "property_magnitude",
     "other_payment_plans",
     "housing",
     "job",
     "own_telephone",
-    "foreign_worker"
 ]
 
-# Triage Thresholds for Calibration & Uncertainty
-AUTO_APPROVE_THRESHOLD = 0.30       # Calibrated P(Default) < 0.30 -> Auto-Approve
-AUTO_DECLINE_THRESHOLD = 0.65       # Calibrated P(Default) > 0.65 -> Auto-Decline
-# 0.30 <= P(Default) <= 0.65 -> High Uncertainty: Triage to Human Underwriter
+# --- Decision policy -------------------------------------------------------------
+# The Statlog documentation supplies this cost matrix: approving a defaulter costs 5,
+# denying a creditworthy applicant costs 1.
+COST_FALSE_NEGATIVE = 5
+COST_FALSE_POSITIVE = 1
 
-# Adverse Action Reason Mapping (Compliant with FCRA / ECOA regulations)
-# Maps one-hot encoded or raw feature patterns to clear human-readable disclosures.
-FEATURE_ADVERSE_ACTION_MAP = {
-    "checking_status": "Status of checking account is low, overdrawn, or absent.",
-    "duration": "Duration of requested loan term is excessively long relative to risk profile.",
-    "credit_history": "Adverse credit history or past delinquency on existing obligations.",
-    "credit_amount": "Requested credit amount is high relative to borrower repayment capacity.",
-    "savings_status": "Insufficient liquid reserves or low balance in savings/investment accounts.",
-    "employment": "Short tenure with present employer or unstable employment duration.",
-    "installment_commitment": "High installment rate relative to disposable income.",
-    "property_magnitude": "Lack of collateral or unverified property ownership.",
-    "age": "Limited credit longevity or insufficient financial seasoning for requested tier.",
-    "other_payment_plans": "Existing installment obligations at banks or retail stores.",
-    "housing": "Unstable or high-expense residential living arrangement.",
-    "existing_credits": "Multiple active credit lines leading to over-leverage risk.",
-    "other_parties": "Absence of creditworthy co-applicant or guarantor.",
-    "job": "Employment status classification indicates elevated income variance."
+# Triage cutoffs are derived from out-of-fold training predictions to meet these targets.
+MAX_DEFAULT_RATE_AUTO_APPROVE = 0.10  # at most 10% of auto-approved applicants default
+MIN_DEFAULT_RATE_AUTO_DECLINE = 0.70  # at least 70% of auto-declined applicants default
+MIN_TIER_SIZE = 30                    # ignore cutoffs supported by fewer applicants
+
+# --- Adverse-action wording --------------------------------------------------------
+# Each text states the applicant's own value and claims nothing the data does not show.
+REASON_TEMPLATES = {
+    "checking_status": "Checking account status: {value}",
+    "duration": "Length of the requested loan: {value} months",
+    "credit_history": "Credit history category: {value}",
+    "credit_amount": "Loan amount requested: {value} DM",
+    "savings_status": "Savings balance category: {value}",
+    "employment": "Time in present employment: {value}",
+    "installment_commitment": "Instalment rate band relative to disposable income: {value}",
+    "property_magnitude": "Most valuable property or collateral: {value}",
+    "other_payment_plans": "Instalment plans with other lenders: {value}",
+    "housing": "Housing situation: {value}",
+    "existing_credits": "Number of existing credits at this bank: {value}",
+    "other_parties": "Co-applicant or guarantor: {value}",
+    "job": "Job category: {value}",
+    "purpose": "Purpose of the loan: {value}",
+    "residence_since": "Time at present residence: {value}",
+    "num_dependents": "Number of dependents: {value}",
+    "own_telephone": "Registered telephone: {value}",
+}
+
+# Plain wording for dataset codes that an applicant would not understand.
+VALUE_LABELS = {
+    "checking_status": {
+        "<0": "overdrawn (below 0 DM)",
+        "0<=X<200": "0 to 199 DM",
+        ">=200": "200 DM or more",
+        "no checking": "no checking account",
+    },
+    "savings_status": {
+        "<100": "below 100 DM",
+        "100<=X<500": "100 to 499 DM",
+        "500<=X<1000": "500 to 999 DM",
+        ">=1000": "1000 DM or more",
+    },
+    "employment": {
+        "<1": "less than 1 year",
+        "1<=X<4": "1 to under 4 years",
+        "4<=X<7": "4 to under 7 years",
+        ">=7": "7 years or more",
+    },
 }

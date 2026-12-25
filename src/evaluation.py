@@ -1,237 +1,185 @@
-"""
-Evaluation Module.
-Computes comprehensive predictive performance metrics:
-- ROC-AUC
-- Precision-Recall AUC (PR-AUC)
-- F1-Score (Default class)
-- False Positive Rate (FPR = FP / (FP + TN), corresponding to denying creditworthy applicants)
-- Brier Score
-- Explainability Quality: Cross-validation consistency of SHAP importance rankings.
-"""
+"""Predictive metrics, bootstrap uncertainty, SHAP stability and the fairness audit."""
 
-from typing import Dict, Any, List, Tuple
+from itertools import combinations
+
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
-import seaborn as sns
 from scipy.stats import spearmanr
+from sklearn.base import clone
 from sklearn.metrics import (
-    roc_auc_score,
     average_precision_score,
-    f1_score,
-    confusion_matrix,
-    roc_curve,
-    precision_recall_curve,
     brier_score_loss,
-    accuracy_score
+    confusion_matrix,
+    f1_score,
+    precision_recall_curve,
+    roc_auc_score,
+    roc_curve,
 )
-from sklearn.model_selection import StratifiedKFold
-import shap
+from sklearn.model_selection import RepeatedStratifiedKFold, StratifiedKFold, cross_val_score
 
-from src.config import RANDOM_STATE
+from src.config import (
+    CATEGORICAL_FEATURES,
+    COST_FALSE_NEGATIVE,
+    COST_FALSE_POSITIVE,
+    NUMERICAL_FEATURES,
+    RANDOM_STATE,
+)
+from src.explainability import CreditRiskExplainer
+from src.preprocessing import make_pipeline
 
 
-def compute_comprehensive_metrics(
-    y_true: np.ndarray,
-    y_prob: np.ndarray,
-    threshold: float = 0.50
-) -> Dict[str, float]:
-    """
-    Computes all project proposal metrics for a model.
-    """
-    y_pred = (y_prob >= threshold).astype(int)
-    cm = confusion_matrix(y_true, y_pred)
-    tn, fp, fn, tp = cm.ravel()
-
-    # False Positive Rate = FP / (FP + TN) : Denying creditworthy applicants
-    fpr = float(fp / (fp + tn)) if (fp + tn) > 0 else 0.0
-    # False Negative Rate = FN / (FN + TP) : Approving defaulting borrowers (Credit Loss)
-    fnr = float(fn / (fn + tp)) if (fn + tp) > 0 else 0.0
-
-    roc_auc = float(roc_auc_score(y_true, y_prob))
-    pr_auc = float(average_precision_score(y_true, y_prob))
-    f1 = float(f1_score(y_true, y_pred, zero_division=0))
-    acc = float(accuracy_score(y_true, y_pred))
-    brier = float(brier_score_loss(y_true, y_prob))
-
+def threshold_metrics(y_true, prob, threshold) -> dict:
+    """Metrics that depend on the decision threshold."""
+    pred = (np.asarray(prob) >= threshold).astype(int)
+    tn, fp, fn, tp = confusion_matrix(y_true, pred, labels=[0, 1]).ravel()
     return {
-        "ROC-AUC": roc_auc,
-        "PR-AUC": pr_auc,
-        "F1-Score": f1,
-        "False_Positive_Rate (Denying Good)": fpr,
-        "False_Negative_Rate (Missed Default)": fnr,
-        "Accuracy": acc,
-        "Brier_Score": brier,
-        "TP": int(tp),
-        "FP": int(fp),
-        "TN": int(tn),
-        "FN": int(fn)
+        "Threshold": threshold,
+        "F1": f1_score(y_true, pred, zero_division=0),
+        "FPR (good denied)": fp / (fp + tn),
+        "FNR (defaults missed)": fn / (fn + tp),
+        "Cost per applicant": (COST_FALSE_NEGATIVE * fn + COST_FALSE_POSITIVE * fp) / len(pred),
     }
 
 
-def evaluate_models(
-    models_dict: Dict[str, Any],
-    X_test: pd.DataFrame,
-    y_test: pd.Series,
-    threshold: float = 0.50
-) -> pd.DataFrame:
+def metrics_table(y_true, probs: dict, threshold: float) -> pd.DataFrame:
+    """One row of metrics per model. probs maps a model name to its probabilities."""
+    rows = {
+        name: {
+            "ROC-AUC": roc_auc_score(y_true, p),
+            "PR-AUC": average_precision_score(y_true, p),
+            "Brier": brier_score_loss(y_true, p),
+            **threshold_metrics(y_true, p, threshold),
+        }
+        for name, p in probs.items()
+    }
+    return pd.DataFrame(rows).T.rename_axis("Model")
+
+
+def bootstrap_auc(y_true, probs: dict, reference: str, n_boot=2000) -> pd.DataFrame:
+    """95% bootstrap intervals for ROC-AUC, and for each model's difference to a reference."""
+    y = np.asarray(y_true)
+    rng = np.random.default_rng(RANDOM_STATE)
+    draws = {name: [] for name in probs}
+    while len(draws[reference]) < n_boot:
+        idx = rng.integers(0, len(y), len(y))
+        if y[idx].min() == y[idx].max():
+            continue
+        for name, p in probs.items():
+            draws[name].append(roc_auc_score(y[idx], p[idx]))
+    ref = np.array(draws[reference])
+    rows = {}
+    for name, values in draws.items():
+        values = np.array(values)
+        low, high = np.percentile(values, [2.5, 97.5])
+        d_low, d_high = np.percentile(values - ref, [2.5, 97.5])
+        rows[name] = {
+            "ROC-AUC": roc_auc_score(y, probs[name]),
+            "95% low": low,
+            "95% high": high,
+            f"Diff. to {reference}: low": d_low,
+            f"Diff. to {reference}: high": d_high,
+        }
+    return pd.DataFrame(rows).T.rename_axis("Model")
+
+
+def shap_stability(pipeline, X, y, n_splits=5, top_k=5):
+    """Retrain on each CV split and compare the SHAP importance rankings.
+
+    Returns (importance per feature and fold, pairwise Spearman rho, pairwise top-k overlap).
     """
-    Evaluates multiple models on the hold-out test set and returns a comparison table.
-    """
-    records = []
-    for name, model in models_dict.items():
-        if hasattr(model, "predict_proba"):
-            y_prob = model.predict_proba(X_test)[:, 1]
-        else:
-            y_prob = model.predict(X_test)
-        
-        metrics = compute_comprehensive_metrics(y_test.values, y_prob, threshold=threshold)
-        metrics["Model"] = name
-        records.append(metrics)
-
-    df_results = pd.DataFrame(records).set_index("Model")
-    return df_results
+    folds = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=RANDOM_STATE)
+    importances = []
+    for train_idx, val_idx in folds.split(X, y):
+        model = clone(pipeline).fit(X.iloc[train_idx], y.iloc[train_idx])
+        importances.append(CreditRiskExplainer(model).explain(X.iloc[val_idx]).global_importance())
+    table = pd.concat(importances, axis=1, keys=[f"Fold {i + 1}" for i in range(n_splits)])
+    rhos, overlaps = [], []
+    for a, b in combinations(table.columns, 2):
+        rhos.append(float(spearmanr(table[a], table[b]).statistic))
+        common = set(table[a].nlargest(top_k).index) & set(table[b].nlargest(top_k).index)
+        overlaps.append(len(common) / top_k)
+    return table, rhos, overlaps
 
 
-def evaluate_shap_consistency(
-    model_class,
-    model_params: dict,
-    X: pd.DataFrame,
-    y: pd.Series,
-    n_splits: int = 5,
-    random_state: int = RANDOM_STATE
-) -> Tuple[float, np.ndarray, List[float]]:
-    """
-    Computes Explainability Quality: Consistency of SHAP feature importance rankings
-    across stratified cross-validation folds using pairwise Spearman rank correlations.
-
-    Returns:
-        mean_spearman_rho, importance_matrix, pairwise_correlations
-    """
-    skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=random_state)
-    fold_importances = []
-
-    print(f"--> Evaluating SHAP consistency across {n_splits} CV folds...")
-    for fold, (train_idx, val_idx) in enumerate(skf.split(X, y)):
-        X_tr, y_tr = X.iloc[train_idx], y.iloc[train_idx]
-        X_val = X.iloc[val_idx]
-
-        clf = model_class(**model_params)
-        clf.fit(X_tr, y_tr)
-
-        # Compute SHAP values on validation fold
-        explainer = shap.TreeExplainer(clf)
-        shap_values = explainer.shap_values(X_val)
-
-        # Handle binary classification output formats
-        if isinstance(shap_values, list):
-            sv = shap_values[1]  # positive class (default)
-        elif len(shap_values.shape) == 3:
-            sv = shap_values[:, :, 1]
-        else:
-            sv = shap_values
-
-        # Mean absolute SHAP importance per feature
-        mean_abs_shap = np.mean(np.abs(sv), axis=0)
-        fold_importances.append(mean_abs_shap)
-
-    importance_matrix = np.array(fold_importances)  # shape: (n_splits, n_features)
-
-    # Compute pairwise Spearman correlations between folds
-    pairwise_rhos = []
-    for i in range(n_splits):
-        for j in range(i + 1, n_splits):
-            rho, _ = spearmanr(importance_matrix[i], importance_matrix[j])
-            pairwise_rhos.append(rho)
-
-    mean_rho = float(np.mean(pairwise_rhos))
-    return mean_rho, importance_matrix, pairwise_rhos
+def sensitive_feature_ablation(pipeline, X, y) -> pd.DataFrame:
+    """CV ROC-AUC with and without the sensitive features, on identical splits."""
+    cv = RepeatedStratifiedKFold(n_splits=5, n_repeats=5, random_state=RANDOM_STATE)
+    with_sensitive = make_pipeline(
+        clone(pipeline.named_steps["model"]),
+        smote="smote" in pipeline.named_steps,
+        num_cols=NUMERICAL_FEATURES + ["age"],
+        cat_cols=CATEGORICAL_FEATURES + ["personal_status", "foreign_worker"],
+    )
+    without = cross_val_score(clone(pipeline), X, y, cv=cv, scoring="roc_auc", n_jobs=-1)
+    with_ = cross_val_score(with_sensitive, X, y, cv=cv, scoring="roc_auc", n_jobs=-1)
+    return pd.DataFrame(
+        {"Mean CV ROC-AUC": [without.mean(), with_.mean()], "Std": [without.std(), with_.std()]},
+        index=["Without sensitive features (used)", "With sensitive features"],
+    )
 
 
-def plot_roc_and_pr_curves(
-    models_dict: Dict[str, Any],
-    X_test: pd.DataFrame,
-    y_test: pd.Series,
-    save_path: str
-):
-    """
-    Plots side-by-side ROC Curves and Precision-Recall Curves for all evaluated models.
-    """
-    fig, axes = plt.subplots(1, 2, figsize=(15, 6))
-    colors = ["#1f77b4", "#2ca02c", "#ff7f0e", "#d62728"]
-
-    # ROC Curve
-    ax_roc = axes[0]
-    ax_roc.plot([0, 1], [0, 1], "k--", alpha=0.6, label="Chance (AUC = 0.500)")
-    
-    # PR Curve
-    ax_pr = axes[1]
-    baseline_pr = float(y_test.mean())
-    ax_pr.plot([0, 1], [baseline_pr, baseline_pr], "k--", alpha=0.6, label=f"No-Skill Baseline ({baseline_pr:.3f})")
-
-    for idx, (name, model) in enumerate(models_dict.items()):
-        color = colors[idx % len(colors)]
-        y_prob = model.predict_proba(X_test)[:, 1]
-
-        # ROC
-        fpr, tpr, _ = roc_curve(y_test, y_prob)
-        auc_score = roc_auc_score(y_test, y_prob)
-        ax_roc.plot(fpr, tpr, color=color, lw=2, label=f"{name} (AUC = {auc_score:.3f})")
-
-        # PR
-        prec, rec, _ = precision_recall_curve(y_test, y_prob)
-        pr_score = average_precision_score(y_test, y_prob)
-        ax_pr.plot(rec, prec, color=color, lw=2, label=f"{name} (PR-AUC = {pr_score:.3f})")
-
-    ax_roc.set_title("Receiver Operating Characteristic (ROC)", fontsize=13, fontweight="bold")
-    ax_roc.set_xlabel("False Positive Rate (Denying Creditworthy)", fontsize=11)
-    ax_roc.set_ylabel("True Positive Rate (Default Recall)", fontsize=11)
-    ax_roc.legend(loc="lower right", frameon=True)
-    ax_roc.grid(True, linestyle=":", alpha=0.6)
-
-    ax_pr.set_title("Precision-Recall Curve (PR-AUC)", fontsize=13, fontweight="bold")
-    ax_pr.set_xlabel("Recall (Defaults Captured)", fontsize=11)
-    ax_pr.set_ylabel("Precision (Defaults Identified Correctly)", fontsize=11)
-    ax_pr.legend(loc="lower left", frameon=True)
-    ax_pr.grid(True, linestyle=":", alpha=0.6)
-
-    plt.tight_layout()
-    plt.savefig(save_path, dpi=300)
-    plt.close()
+def fairness_audit(X_raw, y_true, prob, threshold) -> pd.DataFrame:
+    """Compare error rates between groups the model was not shown."""
+    y_true, prob = np.asarray(y_true), np.asarray(prob)
+    female = X_raw["personal_status"].str.startswith("female").to_numpy()
+    young = (X_raw["age"] <= 25).to_numpy()
+    rows = {}
+    for name, mask in {"Female": female, "Male": ~female, "Age <= 25": young, "Age > 25": ~young}.items():
+        m = threshold_metrics(y_true[mask], prob[mask], threshold)
+        rows[name] = {
+            "Applicants": mask.sum(),
+            "Observed default rate": y_true[mask].mean(),
+            "Flagged as risky": (prob[mask] >= threshold).mean(),
+            "FPR (good denied)": m["FPR (good denied)"],
+            "FNR (defaults missed)": m["FNR (defaults missed)"],
+        }
+    return pd.DataFrame(rows).T.rename_axis("Group")
 
 
-def plot_metrics_comparison_bar(df_results: pd.DataFrame, save_path: str):
-    """
-    Plots a multi-bar chart comparing ROC-AUC, PR-AUC, F1-Score, and FPR.
-    """
-    plot_df = df_results[["ROC-AUC", "PR-AUC", "F1-Score", "False_Positive_Rate (Denying Good)"]].copy()
-    plot_df.columns = ["ROC-AUC", "PR-AUC", "F1-Score", "False Positive Rate"]
+def plot_roc_pr(y_true, probs: dict, save_path=None):
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5.2))
+    for name, p in probs.items():
+        fpr, tpr, _ = roc_curve(y_true, p)
+        precision, recall, _ = precision_recall_curve(y_true, p)
+        ax1.plot(fpr, tpr, label=f"{name} ({roc_auc_score(y_true, p):.3f})")
+        ax2.plot(recall, precision, label=f"{name} ({average_precision_score(y_true, p):.3f})")
+    ax1.plot([0, 1], [0, 1], "k--", alpha=0.5)
+    ax2.axhline(np.mean(y_true), color="k", ls="--", alpha=0.5)
+    ax1.set(title="ROC curve (AUC)", xlabel="False positive rate (good applicants denied)",
+            ylabel="True positive rate (defaults caught)")
+    ax2.set(title="Precision-recall curve (PR-AUC)", xlabel="Recall", ylabel="Precision")
+    ax1.legend(loc="lower right")
+    ax2.legend(loc="upper right")
+    fig.tight_layout()
+    if save_path:
+        fig.savefig(save_path, dpi=150)
+    return fig
 
-    ax = plot_df.plot(kind="bar", figsize=(12, 6), colormap="viridis", width=0.8)
-    plt.title("Comparative Performance Across Models & Key Metrics", fontsize=14, fontweight="bold")
-    plt.ylabel("Score / Rate", fontsize=11)
-    plt.xlabel("Model Architecture", fontsize=11)
-    plt.xticks(rotation=15, ha="right")
-    plt.ylim(0, 1.0)
-    plt.legend(frameon=True, loc="upper right")
-    plt.grid(axis="y", linestyle=":", alpha=0.6)
 
-    # Annotate values
-    for p in ax.patches:
-        height = p.get_height()
-        if height > 0.02:
-            ax.annotate(
-                f"{height:.2f}",
-                (p.get_x() + p.get_width() / 2.0, height),
-                ha="center",
-                va="bottom",
-                fontsize=8,
-                rotation=0,
-                xytext=(0, 2),
-                textcoords="offset points"
-            )
+def plot_model_comparison(ci_table: pd.DataFrame, save_path=None):
+    """Test ROC-AUC with 95% intervals, to show how much the models overlap."""
+    t = ci_table.sort_values("ROC-AUC")
+    fig, ax = plt.subplots(figsize=(8, 3.5))
+    errors = [t["ROC-AUC"] - t["95% low"], t["95% high"] - t["ROC-AUC"]]
+    ax.errorbar(t["ROC-AUC"], t.index, xerr=errors, fmt="o", color="#2b5b84", capsize=4)
+    ax.set(title="Test ROC-AUC with 95% bootstrap intervals", xlabel="ROC-AUC")
+    ax.margins(y=0.15)
+    fig.tight_layout()
+    if save_path:
+        fig.savefig(save_path, dpi=150)
+    return fig
 
-    plt.tight_layout()
-    plt.savefig(save_path, dpi=300)
-    plt.close()
 
+def plot_shap_stability(table: pd.DataFrame, rhos, save_path=None):
+    t = table.loc[table.mean(axis=1).sort_values().index]
+    fig, ax = plt.subplots(figsize=(8, 5.5))
+    for fold in t.columns:
+        ax.plot(t[fold], t.index, "o", alpha=0.6, label=fold)
+    ax.set(title=f"SHAP importance in each CV fold (mean Spearman rho = {np.mean(rhos):.2f})",
+           xlabel="Mean |SHAP value|")
+    ax.legend()
+    fig.tight_layout()
+    if save_path:
+        fig.savefig(save_path, dpi=150)
+    return fig

@@ -1,201 +1,201 @@
-duration,credit_amount,installment_commitment,residence_since,age,existing_credits,num_dependents,checking_status,credit_history,purpose,savings_status,employment,personal_status,other_parties,property_magnitude,other_payment_plans,housing,job,own_telephone,foreign_worker,true_class,calibrated_default_prob,triage_decision
-18,1913,3,3,36,1,1,0<=X<200,existing paid,business,>=1000,<1,male mar/wid,none,real estate,bank,own,skilled,yes,yes,0,0.2322814687530564,Auto-Approve
-12,1860,4,2,34,2,1,0<=X<200,critical/other existing credit,used car,<100,unemployed,male single,none,car,none,own,high qualif/self emp/mgmt,yes,yes,0,0.13997442031262414,Auto-Approve
-24,1024,4,4,48,1,1,<0,delayed previously,radio/tv,<100,<1,male mar/wid,none,real estate,stores,own,skilled,none,yes,1,0.6325222174046914,Human Underwriter Review
-18,3104,3,1,31,1,1,<0,no credits/all paid,business,<100,4<=X<7,male single,none,life insurance,bank,own,skilled,yes,yes,0,0.46634310501831433,Human Underwriter Review
-27,2520,4,2,23,2,1,0<=X<200,critical/other existing credit,radio/tv,500<=X<1000,1<=X<4,male single,none,life insurance,none,own,unskilled resident,none,yes,1,0.1721488605203255,Auto-Approve
-13,882,4,4,23,2,1,0<=X<200,critical/other existing credit,radio/tv,<100,<1,male single,guarantor,real estate,none,own,skilled,none,yes,0,0.1698063434658138,Auto-Approve
-18,3612,3,4,37,1,1,0<=X<200,critical/other existing credit,furniture/equipment,<100,>=7,female div/dep/mar,none,life insurance,none,own,skilled,yes,yes,0,0.21565950425467753,Auto-Approve
-6,1352,1,2,23,1,1,<0,existing paid,used car,500<=X<1000,unemployed,female div/dep/mar,none,life insurance,none,rent,unemp/unskilled non res,yes,yes,0,0.2420027234376203,Auto-Approve
-18,6260,3,3,28,1,1,0<=X<200,existing paid,new car,<100,4<=X<7,male single,none,real estate,none,rent,unskilled resident,none,yes,0,0.3539875496006689,Human Underwriter Review
-11,1322,4,4,40,2,1,0<=X<200,critical/other existing credit,new car,>=1000,1<=X<4,female div/dep/mar,none,car,none,own,skilled,none,yes,0,0.16764449796475103,Auto-Approve
-36,2299,4,4,39,1,1,no checking,existing paid,radio/tv,500<=X<1000,>=7,male single,none,car,none,own,skilled,none,yes,0,0.11012502978425616,Auto-Approve
-12,4843,3,4,43,2,1,<0,critical/other existing credit,new car,<100,>=7,male single,co applicant,life insurance,none,rent,skilled,yes,yes,1,0.389613195283533,Human Underwriter Review
-4,1544,2,1,42,3,2,no checking,critical/other existing credit,radio/tv,<100,4<=X<7,male single,none,real estate,none,own,unskilled resident,none,yes,0,0.08918228240878771,Auto-Approve
-27,2570,3,3,21,1,1,no checking,existing paid,new car,<100,1<=X<4,female div/dep/mar,none,real estate,none,rent,skilled,none,yes,1,0.3249321941170911,Human Underwriter Review
-18,2124,4,4,24,2,1,<0,critical/other existing credit,furniture/equipment,<100,1<=X<4,female div/dep/mar,none,real estate,none,rent,skilled,none,yes,1,0.5642814797091921,Human Underwriter Review
-5,3448,1,4,74,1,1,no checking,existing paid,business,<100,4<=X<7,male single,none,real estate,none,own,unskilled resident,none,yes,0,0.093763503118671,Auto-Approve
-16,1175,2,3,68,3,1,0<=X<200,critical/other existing credit,new car,<100,unemployed,male single,none,car,none,for free,unemp/unskilled non res,yes,yes,0,0.3110615191907229,Human Underwriter Review
-11,1154,4,4,57,3,1,no checking,critical/other existing credit,radio/tv,100<=X<500,unemployed,female div/dep/mar,none,real estate,none,own,unskilled resident,none,yes,0,0.0975329263821277,Auto-Approve
-30,5954,3,2,38,1,1,no checking,critical/other existing credit,radio/tv,<100,4<=X<7,male single,co applicant,car,none,own,skilled,none,yes,0,0.1092468650089912,Auto-Approve
-12,2279,4,4,37,1,1,no checking,existing paid,radio/tv,no known savings,1<=X<4,male single,none,no known property,none,for free,skilled,yes,yes,0,0.10604057678146492,Auto-Approve
-24,2255,4,1,54,1,1,no checking,existing paid,new car,no known savings,<1,male single,none,life insurance,none,own,skilled,none,yes,0,0.14821863192661006,Auto-Approve
-36,3595,4,2,28,1,1,no checking,existing paid,radio/tv,<100,>=7,male single,none,car,none,own,skilled,none,yes,0,0.1353470298169695,Auto-Approve
-12,2292,4,2,42,2,1,no checking,critical/other existing credit,business,<100,unemployed,male single,none,car,stores,own,high qualif/self emp/mgmt,yes,yes,1,0.10545944186423459,Auto-Approve
-24,3234,4,4,23,1,1,<0,existing paid,furniture/equipment,<100,<1,female div/dep/mar,none,real estate,none,rent,unskilled resident,yes,yes,1,0.6953247775563209,Auto-Decline
-18,1795,3,4,48,2,1,0<=X<200,critical/other existing credit,radio/tv,<100,>=7,female div/dep/mar,guarantor,real estate,bank,rent,unskilled resident,yes,yes,0,0.3916196227328822,Human Underwriter Review
-18,3872,2,4,67,1,1,0<=X<200,existing paid,repairs,<100,unemployed,female div/dep/mar,none,car,none,own,skilled,yes,yes,0,0.3545237615543232,Human Underwriter Review
-6,1898,1,2,34,2,2,no checking,critical/other existing credit,radio/tv,no known savings,1<=X<4,male single,none,real estate,none,own,unskilled resident,none,yes,0,0.09121415057216574,Auto-Approve
-6,683,2,1,29,1,1,>=200,delayed previously,radio/tv,<100,<1,female div/dep/mar,none,life insurance,bank,own,skilled,none,yes,0,0.27955662628248706,Auto-Approve
-24,5103,3,3,47,3,1,no checking,critical/other existing credit,radio/tv,<100,<1,male mar/wid,none,no known property,none,for free,skilled,yes,yes,0,0.20095040632509012,Auto-Approve
-12,1412,4,2,29,2,1,no checking,critical/other existing credit,business,<100,1<=X<4,female div/dep/mar,guarantor,real estate,none,own,high qualif/self emp/mgmt,yes,yes,0,0.10099314829674375,Auto-Approve
-6,1750,2,4,45,1,2,no checking,all paid,radio/tv,500<=X<1000,>=7,male single,none,life insurance,bank,own,unskilled resident,none,yes,0,0.12408931353226112,Auto-Approve
-6,1068,4,4,28,1,2,0<=X<200,existing paid,radio/tv,<100,>=7,male single,none,car,none,own,skilled,none,yes,0,0.18854454443045415,Auto-Approve
-12,1768,3,2,24,1,1,no checking,existing paid,furniture/equipment,<100,1<=X<4,male single,none,real estate,none,rent,unskilled resident,none,yes,0,0.1459040105298853,Auto-Approve
-48,15672,2,2,23,1,1,0<=X<200,existing paid,business,<100,1<=X<4,male single,none,car,none,own,skilled,yes,yes,1,0.6765703420859699,Auto-Decline
-36,5742,2,2,31,2,1,no checking,existing paid,business,100<=X<500,4<=X<7,male single,none,car,none,own,skilled,yes,yes,0,0.11091441631665681,Auto-Approve
-24,2384,4,4,64,1,1,<0,existing paid,radio/tv,<100,>=7,male single,none,real estate,bank,rent,unskilled resident,none,yes,0,0.6973608723902092,Auto-Decline
-24,4169,4,4,28,1,1,<0,existing paid,furniture/equipment,<100,1<=X<4,male single,none,life insurance,none,own,skilled,none,yes,0,0.6365852944714703,Human Underwriter Review
-48,4308,3,4,24,1,1,<0,existing paid,business,<100,<1,female div/dep/mar,none,life insurance,none,rent,skilled,none,yes,1,0.7451746813946346,Auto-Decline
-6,2647,2,3,44,1,2,<0,existing paid,radio/tv,500<=X<1000,1<=X<4,male single,none,real estate,none,rent,skilled,none,yes,0,0.11772513336106469,Auto-Approve
-36,15857,2,3,43,1,1,<0,existing paid,other,<100,unemployed,male div/sep,co applicant,car,none,own,high qualif/self emp/mgmt,none,yes,0,0.7304976511650243,Auto-Decline
-15,3959,3,2,29,1,1,<0,existing paid,new car,<100,1<=X<4,female div/dep/mar,none,life insurance,none,own,skilled,yes,yes,1,0.4437427637278774,Human Underwriter Review
-48,3060,4,4,28,2,1,0<=X<200,existing paid,radio/tv,<100,4<=X<7,male single,none,real estate,none,own,skilled,none,yes,1,0.3641218044446982,Human Underwriter Review
-24,4351,1,4,48,1,1,0<=X<200,existing paid,furniture/equipment,no known savings,1<=X<4,female div/dep/mar,none,life insurance,none,own,unskilled resident,yes,yes,0,0.25616933128243347,Auto-Approve
-60,13756,2,4,63,1,1,no checking,critical/other existing credit,new car,no known savings,>=7,male single,none,no known property,bank,for free,high qualif/self emp/mgmt,yes,yes,0,0.34265680055332215,Human Underwriter Review
-24,1275,2,4,36,2,1,>=200,critical/other existing credit,business,>=1000,1<=X<4,male div/sep,none,real estate,none,own,skilled,yes,yes,0,0.16858970794996112,Auto-Approve
-12,522,4,4,42,2,2,no checking,critical/other existing credit,radio/tv,500<=X<1000,>=7,male single,none,life insurance,none,own,skilled,yes,yes,0,0.09419483753504901,Auto-Approve
-18,1216,4,3,23,1,1,<0,existing paid,new car,<100,<1,female div/dep/mar,none,car,none,rent,skilled,yes,yes,1,0.7329887533379901,Auto-Decline
-30,4280,4,4,26,2,1,0<=X<200,no credits/all paid,business,100<=X<500,1<=X<4,female div/dep/mar,none,car,none,rent,unskilled resident,none,yes,1,0.667423845691894,Auto-Decline
-12,1262,2,4,49,1,1,<0,existing paid,furniture/equipment,no known savings,>=7,male div/sep,none,life insurance,none,own,unskilled resident,yes,yes,0,0.35646551430653667,Human Underwriter Review
-12,1484,2,1,25,1,1,0<=X<200,existing paid,radio/tv,no known savings,1<=X<4,male mar/wid,none,real estate,none,own,skilled,yes,yes,1,0.1311393717551606,Auto-Approve
-24,2835,3,4,53,1,1,no checking,existing paid,furniture/equipment,500<=X<1000,>=7,male single,none,life insurance,none,own,skilled,none,yes,0,0.1265433292805612,Auto-Approve
-18,2404,2,2,26,2,1,no checking,critical/other existing credit,radio/tv,<100,1<=X<4,female div/dep/mar,none,car,none,own,skilled,none,yes,0,0.11783915287438988,Auto-Approve
-24,6615,2,4,75,2,1,<0,critical/other existing credit,used car,<100,unemployed,male single,none,no known property,none,for free,high qualif/self emp/mgmt,yes,yes,0,0.1831271030715682,Auto-Approve
-48,5951,2,2,22,1,1,0<=X<200,existing paid,radio/tv,<100,1<=X<4,female div/dep/mar,none,real estate,none,own,skilled,none,yes,1,0.5240630513825724,Human Underwriter Review
-18,1131,4,2,33,1,1,<0,existing paid,furniture/equipment,<100,unemployed,female div/dep/mar,none,car,none,own,skilled,none,yes,1,0.7320457926428354,Auto-Decline
-18,7511,1,4,51,1,2,<0,existing paid,used car,no known savings,>=7,male single,none,life insurance,none,for free,skilled,yes,yes,1,0.16292762283492973,Auto-Approve
-6,1238,4,4,36,1,2,no checking,existing paid,retraining,no known savings,unemployed,male single,none,life insurance,none,own,high qualif/self emp/mgmt,yes,yes,0,0.10434513993784215,Auto-Approve
-15,2728,4,2,35,3,1,0<=X<200,critical/other existing credit,radio/tv,no known savings,4<=X<7,male single,guarantor,real estate,bank,own,skilled,yes,yes,0,0.11730662063477082,Auto-Approve
-18,4297,4,3,40,1,1,0<=X<200,delayed previously,furniture/equipment,<100,>=7,male div/sep,none,no known property,none,own,high qualif/self emp/mgmt,yes,yes,1,0.6544088178523707,Auto-Decline
-36,5179,4,2,29,1,1,<0,existing paid,furniture/equipment,<100,4<=X<7,male single,none,life insurance,none,own,skilled,none,yes,1,0.6289476104615978,Human Underwriter Review
-9,745,3,2,28,1,1,>=200,existing paid,radio/tv,<100,1<=X<4,female div/dep/mar,none,real estate,none,own,unskilled resident,none,yes,1,0.21303612294415056,Auto-Approve
-18,1442,4,4,32,2,2,<0,all paid,new car,<100,4<=X<7,male single,none,no known property,none,for free,unskilled resident,none,yes,1,0.7176748905012963,Auto-Decline
-30,6187,1,4,24,2,1,<0,critical/other existing credit,used car,100<=X<500,4<=X<7,male mar/wid,none,car,none,rent,skilled,none,yes,0,0.25294658774100987,Auto-Approve
-24,11328,2,3,29,2,1,0<=X<200,existing paid,other,<100,1<=X<4,male single,co applicant,car,bank,own,high qualif/self emp/mgmt,yes,yes,1,0.6326583711444614,Human Underwriter Review
-12,1386,2,2,26,1,1,no checking,existing paid,new car,500<=X<1000,1<=X<4,female div/dep/mar,none,life insurance,none,own,skilled,none,yes,1,0.12073455104804295,Auto-Approve
-12,1330,4,1,26,1,1,>=200,existing paid,new car,<100,<1,male single,none,real estate,none,own,skilled,none,yes,0,0.42205893188618804,Human Underwriter Review
-12,976,4,4,35,2,1,no checking,critical/other existing credit,radio/tv,no known savings,>=7,male single,none,car,none,own,skilled,none,yes,0,0.09823729363635932,Auto-Approve
-6,1554,1,2,24,2,1,no checking,critical/other existing credit,radio/tv,<100,4<=X<7,female div/dep/mar,none,car,none,rent,skilled,yes,yes,0,0.09233254121556464,Auto-Approve
-48,18424,1,2,32,1,1,0<=X<200,no credits/all paid,other,<100,1<=X<4,female div/dep/mar,none,life insurance,bank,own,high qualif/self emp/mgmt,yes,no,1,0.5760152234919839,Human Underwriter Review
-36,4795,4,1,30,1,1,0<=X<200,existing paid,radio/tv,<100,<1,female div/dep/mar,none,no known property,none,own,high qualif/self emp/mgmt,yes,yes,0,0.697796203178885,Auto-Decline
-6,14555,1,2,23,1,1,0<=X<200,existing paid,new car,no known savings,unemployed,male single,none,life insurance,none,own,unemp/unskilled non res,yes,yes,1,0.32114673959675183,Human Underwriter Review
-15,1845,4,1,46,1,1,<0,existing paid,furniture/equipment,<100,<1,female div/dep/mar,guarantor,life insurance,none,rent,skilled,none,yes,0,0.3527608386099247,Human Underwriter Review
-24,2058,4,2,33,2,1,no checking,critical/other existing credit,repairs,<100,1<=X<4,male div/sep,none,real estate,none,own,skilled,yes,yes,0,0.21301059306498402,Auto-Approve
-12,754,4,4,38,2,1,0<=X<200,existing paid,retraining,no known savings,>=7,male single,none,life insurance,none,own,skilled,none,yes,0,0.4527143112884865,Human Underwriter Review
-9,1670,4,2,22,1,1,0<=X<200,existing paid,radio/tv,<100,<1,female div/dep/mar,none,car,none,own,skilled,yes,yes,1,0.32731931269557435,Human Underwriter Review
-15,2360,2,2,36,1,1,>=200,critical/other existing credit,used car,500<=X<1000,1<=X<4,male single,none,car,none,own,skilled,yes,yes,0,0.0971686789823458,Auto-Approve
-9,1549,4,2,35,1,1,0<=X<200,existing paid,new car,no known savings,<1,male single,none,real estate,none,own,unemp/unskilled non res,none,yes,0,0.18225776446125214,Auto-Approve
-9,1478,4,2,22,1,1,no checking,existing paid,radio/tv,<100,4<=X<7,male single,none,car,none,own,skilled,none,yes,1,0.10762185941878444,Auto-Approve
-24,1823,4,2,30,1,2,<0,existing paid,radio/tv,<100,unemployed,male single,none,car,stores,own,high qualif/self emp/mgmt,none,yes,1,0.6105833399079008,Human Underwriter Review
-18,2051,4,1,33,1,1,no checking,existing paid,radio/tv,<100,<1,male single,none,real estate,none,own,skilled,none,yes,0,0.18179892522164987,Auto-Approve
-36,2302,4,4,31,1,1,<0,existing paid,radio/tv,<100,1<=X<4,male div/sep,none,car,none,rent,skilled,none,yes,1,0.702817754983058,Auto-Decline
-15,1478,4,3,33,2,1,no checking,delayed previously,radio/tv,<100,1<=X<4,male mar/wid,none,real estate,bank,own,skilled,none,yes,0,0.17202017241079035,Auto-Approve
-36,8086,2,4,42,4,1,0<=X<200,delayed previously,new car,100<=X<500,>=7,male single,none,car,none,own,high qualif/self emp/mgmt,yes,yes,1,0.279957533508136,Auto-Approve
-12,1503,4,4,41,1,1,no checking,delayed previously,used car,<100,1<=X<4,male mar/wid,none,real estate,none,rent,skilled,none,yes,0,0.12622332701492683,Auto-Approve
-12,763,4,1,26,1,1,no checking,existing paid,furniture/equipment,<100,1<=X<4,female div/dep/mar,none,real estate,none,own,skilled,yes,yes,0,0.13048801724733977,Auto-Approve
-24,6314,4,2,27,2,1,no checking,critical/other existing credit,other,<100,unemployed,male single,co applicant,no known property,bank,own,high qualif/self emp/mgmt,yes,yes,0,0.49897983551868963,Human Underwriter Review
-18,1113,4,4,26,1,2,0<=X<200,existing paid,radio/tv,<100,1<=X<4,female div/dep/mar,guarantor,real estate,none,own,unskilled resident,none,yes,0,0.33087619199337287,Human Underwriter Review
-6,362,4,4,52,2,1,no checking,critical/other existing credit,new car,100<=X<500,1<=X<4,female div/dep/mar,none,car,none,own,unskilled resident,none,yes,0,0.09486104793226444,Auto-Approve
-12,626,4,4,24,1,1,<0,all paid,radio/tv,<100,1<=X<4,female div/dep/mar,none,real estate,bank,own,unskilled resident,none,yes,1,0.4377170788544745,Human Underwriter Review
-24,2032,4,4,60,2,1,no checking,delayed previously,new car,<100,>=7,male single,none,no known property,none,for free,skilled,yes,yes,0,0.3935819600318355,Human Underwriter Review
-60,6288,4,4,42,1,1,0<=X<200,existing paid,education,<100,1<=X<4,male single,none,no known property,none,for free,skilled,none,yes,1,0.6505051150416923,Auto-Decline
-15,1275,4,2,24,1,1,<0,existing paid,domestic appliance,no known savings,1<=X<4,female div/dep/mar,none,car,none,rent,skilled,none,yes,1,0.6146014217090354,Human Underwriter Review
-6,1050,4,1,35,2,1,0<=X<200,delayed previously,furniture/equipment,<100,unemployed,male single,none,life insurance,stores,own,high qualif/self emp/mgmt,yes,yes,0,0.2496436257664901,Auto-Approve
-36,10875,2,2,45,2,2,no checking,delayed previously,new car,<100,>=7,male single,none,car,none,own,skilled,yes,yes,0,0.30845160366897795,Human Underwriter Review
-8,1237,3,4,24,1,1,0<=X<200,existing paid,furniture/equipment,<100,1<=X<4,female div/dep/mar,none,real estate,none,own,skilled,none,yes,1,0.15925946053360956,Auto-Approve
-21,2241,4,2,50,2,1,no checking,existing paid,furniture/equipment,<100,>=7,male single,none,real estate,none,own,skilled,none,yes,0,0.21901740975933373,Auto-Approve
-45,11816,2,4,29,2,1,<0,no credits/all paid,business,<100,>=7,male single,none,car,none,rent,skilled,none,yes,1,0.7153984911255727,Auto-Decline
-27,3915,4,2,36,1,2,0<=X<200,existing paid,business,<100,1<=X<4,male single,none,car,none,own,skilled,yes,yes,1,0.43194842145731166,Human Underwriter Review
-12,7472,1,2,24,1,1,0<=X<200,existing paid,new car,no known savings,unemployed,female div/dep/mar,none,real estate,none,rent,unemp/unskilled non res,none,yes,0,0.3396767192294078,Human Underwriter Review
-18,1445,4,4,49,1,1,>=200,all paid,radio/tv,no known savings,4<=X<7,male single,none,car,bank,own,unskilled resident,none,yes,0,0.20953013027855025,Auto-Approve
-48,3578,4,1,47,1,1,no checking,critical/other existing credit,radio/tv,no known savings,>=7,male single,none,real estate,none,own,skilled,yes,yes,0,0.09410271221506238,Auto-Approve
-10,2146,1,3,23,2,1,no checking,critical/other existing credit,furniture/equipment,<100,<1,female div/dep/mar,none,real estate,none,rent,skilled,none,yes,0,0.16101773555195056,Auto-Approve
-10,894,4,3,40,1,1,no checking,existing paid,retraining,no known savings,4<=X<7,female div/dep/mar,none,life insurance,none,own,skilled,yes,yes,0,0.10807623952337667,Auto-Approve
-18,3422,4,4,47,3,2,no checking,existing paid,furniture/equipment,<100,>=7,male single,none,life insurance,bank,own,skilled,yes,yes,0,0.3761990534187506,Human Underwriter Review
-30,7596,1,4,63,2,1,no checking,critical/other existing credit,used car,no known savings,>=7,male single,none,car,none,own,skilled,none,yes,0,0.10334738670123415,Auto-Approve
-24,1755,4,4,58,1,1,<0,existing paid,other,<100,>=7,female div/dep/mar,guarantor,real estate,none,own,unskilled resident,yes,yes,0,0.458311143047294,Human Underwriter Review
-21,3976,2,3,35,1,1,0<=X<200,existing paid,furniture/equipment,no known savings,4<=X<7,male single,none,car,none,own,skilled,yes,yes,0,0.11172305978617329,Auto-Approve
-9,2118,2,2,37,1,2,0<=X<200,existing paid,radio/tv,<100,1<=X<4,male single,none,real estate,none,own,unskilled resident,none,yes,0,0.14588345040974696,Auto-Approve
-10,1225,2,2,37,1,1,>=200,existing paid,domestic appliance,<100,1<=X<4,male single,none,car,none,own,skilled,yes,yes,0,0.23472040095597912,Auto-Approve
-18,2775,2,2,31,2,1,no checking,critical/other existing credit,new car,<100,4<=X<7,male single,none,life insurance,bank,own,skilled,none,yes,1,0.24049472218379137,Auto-Approve
-48,10127,2,2,44,1,1,no checking,critical/other existing credit,new car,500<=X<1000,1<=X<4,male single,none,no known property,bank,for free,skilled,none,yes,1,0.313603049539683,Human Underwriter Review
-24,4591,2,3,54,3,1,no checking,existing paid,business,>=1000,1<=X<4,male single,none,life insurance,none,own,high qualif/self emp/mgmt,yes,yes,1,0.13816820399567015,Auto-Approve
-30,4221,2,1,28,2,1,0<=X<200,no credits/all paid,business,<100,1<=X<4,female div/dep/mar,none,car,none,own,skilled,none,yes,0,0.5789744052522293,Human Underwriter Review
-10,1364,2,4,64,1,1,no checking,existing paid,new car,<100,1<=X<4,female div/dep/mar,none,car,none,own,skilled,yes,yes,0,0.10537118963156773,Auto-Approve
-18,1505,4,2,32,1,1,no checking,existing paid,radio/tv,<100,1<=X<4,male single,none,no known property,none,for free,high qualif/self emp/mgmt,yes,yes,0,0.14426670380507567,Auto-Approve
-12,1108,4,3,28,2,1,<0,no credits/all paid,repairs,<100,4<=X<7,male single,none,real estate,none,own,skilled,none,yes,1,0.4745545525393382,Human Underwriter Review
-45,3031,4,4,21,1,1,0<=X<200,existing paid,radio/tv,100<=X<500,1<=X<4,male single,guarantor,life insurance,none,rent,skilled,none,yes,1,0.33179562273938473,Human Underwriter Review
-18,1984,4,4,47,2,1,no checking,existing paid,furniture/equipment,<100,1<=X<4,male single,none,no known property,bank,for free,skilled,none,yes,0,0.5274531075270137,Human Underwriter Review
-24,2679,4,1,29,1,1,no checking,existing paid,used car,<100,<1,female div/dep/mar,none,no known property,none,own,high qualif/self emp/mgmt,yes,yes,0,0.14175416293029106,Auto-Approve
-6,1047,2,4,50,1,1,>=200,critical/other existing credit,education,<100,1<=X<4,female div/dep/mar,none,life insurance,none,own,unskilled resident,none,yes,0,0.1625342343529354,Auto-Approve
-24,2892,3,4,51,1,1,>=200,existing paid,furniture/equipment,<100,>=7,male div/sep,none,no known property,none,for free,skilled,none,yes,0,0.5270105790907766,Human Underwriter Review
-12,3499,3,2,29,2,1,<0,critical/other existing credit,new car,<100,1<=X<4,female div/dep/mar,co applicant,real estate,none,own,skilled,none,yes,1,0.1655023250217644,Auto-Approve
-27,3416,3,2,27,1,1,<0,existing paid,radio/tv,<100,1<=X<4,male single,none,car,none,own,high qualif/self emp/mgmt,none,yes,0,0.5081861771999254,Human Underwriter Review
-48,10222,4,3,37,1,1,no checking,existing paid,radio/tv,no known savings,4<=X<7,male single,none,car,stores,own,skilled,yes,yes,0,0.12604797304702683,Auto-Approve
-24,5152,4,2,25,1,1,>=200,existing paid,radio/tv,<100,4<=X<7,male single,none,car,bank,own,skilled,none,yes,0,0.4398151785680445,Human Underwriter Review
-6,590,3,3,26,1,1,0<=X<200,existing paid,radio/tv,<100,<1,male mar/wid,none,real estate,none,own,unskilled resident,none,no,0,0.11465187582240899,Auto-Approve
-18,1800,4,2,24,2,1,no checking,critical/other existing credit,radio/tv,<100,1<=X<4,male single,none,car,none,own,skilled,none,yes,0,0.11299986915147384,Auto-Approve
-21,3652,2,3,27,2,1,0<=X<200,critical/other existing credit,business,<100,4<=X<7,male single,none,life insurance,none,own,skilled,none,yes,0,0.1506707882142564,Auto-Approve
-24,3758,1,4,23,1,1,0<=X<200,existing paid,radio/tv,500<=X<1000,unemployed,female div/dep/mar,none,no known property,none,rent,unemp/unskilled non res,none,yes,0,0.30423580714607323,Human Underwriter Review
-12,2149,4,1,29,1,1,<0,all paid,radio/tv,<100,1<=X<4,male div/sep,none,no known property,none,for free,skilled,none,yes,1,0.48102805623395917,Human Underwriter Review
-36,8133,1,2,30,1,1,no checking,existing paid,used car,<100,1<=X<4,female div/dep/mar,none,life insurance,bank,own,skilled,none,yes,0,0.4406368037224982,Human Underwriter Review
-18,2899,4,4,43,1,2,0<=X<200,delayed previously,new car,no known savings,>=7,male single,none,car,none,own,skilled,none,yes,0,0.22468548888847284,Auto-Approve
-39,11760,2,3,32,1,1,0<=X<200,delayed previously,education,100<=X<500,4<=X<7,male single,none,no known property,none,rent,skilled,yes,yes,0,0.40153299841270484,Human Underwriter Review
-12,1200,4,4,23,1,1,<0,existing paid,education,no known savings,1<=X<4,female div/dep/mar,none,life insurance,bank,rent,skilled,yes,yes,0,0.6285978035020597,Human Underwriter Review
-24,1358,4,3,40,1,1,<0,all paid,other,no known savings,>=7,male single,none,car,stores,own,high qualif/self emp/mgmt,yes,yes,1,0.4204896459744658,Human Underwriter Review
-18,976,1,2,23,1,1,<0,existing paid,new car,<100,<1,female div/dep/mar,none,car,none,own,unskilled resident,none,yes,1,0.6690932315835338,Auto-Decline
-24,3062,4,3,32,1,1,no checking,existing paid,furniture/equipment,500<=X<1000,>=7,male single,none,no known property,none,rent,skilled,yes,yes,0,0.14862185317754356,Auto-Approve
-24,1597,4,4,54,2,2,no checking,critical/other existing credit,education,<100,>=7,male single,none,no known property,none,for free,skilled,none,yes,0,0.2294862940078275,Auto-Approve
-20,4272,1,4,24,2,1,<0,critical/other existing credit,furniture/equipment,<100,>=7,female div/dep/mar,none,life insurance,none,own,skilled,none,yes,0,0.4652279676070929,Human Underwriter Review
-12,1289,4,1,21,1,1,<0,existing paid,furniture/equipment,<100,1<=X<4,male single,guarantor,life insurance,none,own,unskilled resident,none,yes,0,0.260592765123994,Auto-Approve
-24,2924,3,4,63,1,2,<0,existing paid,used car,<100,1<=X<4,male single,guarantor,no known property,bank,own,skilled,yes,yes,0,0.3410173105557533,Human Underwriter Review
-36,10974,4,2,26,2,1,no checking,existing paid,furniture/equipment,<100,unemployed,female div/dep/mar,none,car,none,own,high qualif/self emp/mgmt,yes,yes,1,0.6874455514766155,Auto-Decline
-21,3275,1,4,36,1,1,no checking,critical/other existing credit,used car,<100,>=7,male single,none,car,none,own,high qualif/self emp/mgmt,yes,yes,0,0.09055681568865873,Auto-Approve
-27,2442,4,4,43,4,2,<0,critical/other existing credit,business,<100,>=7,male single,none,car,stores,own,high qualif/self emp/mgmt,yes,yes,0,0.34387867518287596,Human Underwriter Review
-15,2631,3,2,25,1,1,0<=X<200,existing paid,repairs,100<=X<500,1<=X<4,female div/dep/mar,none,real estate,none,own,unskilled resident,none,yes,0,0.35019934619942183,Human Underwriter Review
-12,759,4,2,26,1,1,<0,existing paid,new car,<100,4<=X<7,male single,none,real estate,none,own,skilled,none,yes,1,0.5688399468457063,Human Underwriter Review
-12,1255,4,4,61,2,1,no checking,critical/other existing credit,new car,<100,>=7,male single,none,real estate,none,own,unskilled resident,none,yes,0,0.10005714567956767,Auto-Approve
-24,3488,3,4,23,1,1,no checking,existing paid,used car,100<=X<500,4<=X<7,female div/dep/mar,none,car,none,own,skilled,none,yes,0,0.11348495091110969,Auto-Approve
-24,6313,3,4,41,1,2,no checking,existing paid,used car,no known savings,>=7,male single,none,car,none,own,high qualif/self emp/mgmt,yes,yes,0,0.09748780905700424,Auto-Approve
-6,1209,4,4,47,1,1,0<=X<200,delayed previously,new car,<100,unemployed,male single,none,life insurance,none,own,high qualif/self emp/mgmt,yes,yes,1,0.1706334561460033,Auto-Approve
-10,1546,3,2,31,1,2,no checking,existing paid,new car,<100,1<=X<4,male single,none,real estate,none,own,unskilled resident,none,no,0,0.10911788941093703,Auto-Approve
-12,2859,4,4,38,1,1,no checking,existing paid,new car,no known savings,unemployed,male single,none,no known property,none,own,high qualif/self emp/mgmt,yes,yes,0,0.11263710511135545,Auto-Approve
-12,625,4,1,26,1,1,0<=X<200,existing paid,radio/tv,<100,<1,male mar/wid,guarantor,real estate,bank,own,unskilled resident,none,yes,0,0.2753746596153659,Auto-Approve
-12,1103,4,3,29,2,1,0<=X<200,existing paid,radio/tv,<100,4<=X<7,male single,guarantor,real estate,none,own,skilled,none,no,0,0.12544988760195483,Auto-Approve
-15,2511,1,4,23,1,1,<0,existing paid,new car,<100,unemployed,female div/dep/mar,none,car,none,rent,skilled,none,yes,0,0.5272553192017837,Human Underwriter Review
-12,6078,2,2,32,1,1,0<=X<200,existing paid,new car,<100,4<=X<7,male single,none,car,none,own,skilled,none,yes,0,0.19402121913177892,Auto-Approve
-30,3857,4,4,40,1,1,<0,existing paid,used car,<100,1<=X<4,male div/sep,none,life insurance,none,own,high qualif/self emp/mgmt,yes,yes,0,0.40349255406988666,Human Underwriter Review
-48,12749,4,1,37,1,1,no checking,delayed previously,radio/tv,500<=X<1000,4<=X<7,male single,none,car,none,own,high qualif/self emp/mgmt,yes,yes,0,0.18824349664787926,Auto-Approve
-12,2748,2,4,57,3,1,no checking,critical/other existing credit,education,<100,>=7,female div/dep/mar,none,no known property,bank,for free,unskilled resident,none,yes,0,0.21958368612838353,Auto-Approve
-24,1199,4,4,60,2,1,<0,critical/other existing credit,new car,<100,>=7,male single,none,car,none,own,unskilled resident,none,yes,1,0.510587390282347,Human Underwriter Review
-48,7685,2,4,37,1,1,<0,all paid,business,<100,4<=X<7,female div/dep/mar,guarantor,car,none,rent,skilled,none,yes,1,0.43179734027230576,Human Underwriter Review
-30,2831,4,2,33,1,1,no checking,critical/other existing credit,radio/tv,<100,1<=X<4,female div/dep/mar,none,car,none,own,skilled,yes,yes,0,0.1176362856274729,Auto-Approve
-45,1845,4,4,23,1,1,<0,existing paid,radio/tv,<100,1<=X<4,male single,none,no known property,none,for free,skilled,yes,yes,1,0.7086308307808504,Auto-Decline
-15,1520,4,4,63,1,1,no checking,critical/other existing credit,furniture/equipment,no known savings,>=7,male single,none,life insurance,none,own,skilled,none,yes,0,0.09485808587610114,Auto-Approve
-60,10144,2,4,21,1,1,no checking,existing paid,radio/tv,100<=X<500,4<=X<7,female div/dep/mar,none,real estate,none,own,skilled,yes,yes,0,0.29758803573620457,Auto-Approve
-54,9436,2,2,39,1,2,no checking,no credits/all paid,used car,no known savings,1<=X<4,male single,none,life insurance,none,own,unskilled resident,none,yes,0,0.10808567534390892,Auto-Approve
-13,2101,2,4,23,1,1,0<=X<200,existing paid,radio/tv,<100,<1,female div/dep/mar,guarantor,life insurance,none,own,unskilled resident,none,yes,0,0.31430088333180467,Human Underwriter Review
-12,6199,4,2,28,2,1,<0,no credits/all paid,radio/tv,<100,1<=X<4,male single,none,life insurance,none,rent,skilled,yes,yes,1,0.4976115700552766,Human Underwriter Review
-21,1647,4,2,40,2,2,<0,all paid,new car,no known savings,1<=X<4,male single,none,life insurance,none,own,unskilled resident,none,yes,1,0.4841353865573542,Human Underwriter Review
-10,1287,4,2,45,1,1,no checking,existing paid,new car,no known savings,>=7,male single,co applicant,life insurance,none,own,unskilled resident,none,no,0,0.17531657567479195,Auto-Approve
-36,12389,1,4,37,1,1,0<=X<200,existing paid,new car,no known savings,1<=X<4,male single,none,no known property,none,for free,skilled,yes,yes,1,0.32811525522297036,Human Underwriter Review
-24,3105,4,2,25,2,1,no checking,existing paid,radio/tv,no known savings,<1,male single,none,car,none,own,skilled,none,yes,0,0.1548209010724785,Auto-Approve
-11,1577,4,1,20,1,1,0<=X<200,existing paid,furniture/equipment,>=1000,<1,female div/dep/mar,none,real estate,none,own,skilled,none,yes,0,0.15571279753472037,Auto-Approve
-12,2096,2,3,49,1,2,no checking,critical/other existing credit,education,<100,4<=X<7,male single,none,real estate,none,own,unskilled resident,none,yes,0,0.10159201615849434,Auto-Approve
-7,2415,3,2,34,1,1,0<=X<200,existing paid,radio/tv,<100,1<=X<4,male single,guarantor,real estate,none,own,skilled,none,yes,0,0.09538280455728207,Auto-Approve
-36,3959,4,3,30,1,1,<0,existing paid,furniture/equipment,<100,unemployed,male single,none,life insurance,none,own,high qualif/self emp/mgmt,yes,yes,0,0.6054556883889993,Human Underwriter Review
-24,5804,4,2,27,2,1,no checking,critical/other existing credit,used car,>=1000,1<=X<4,male single,none,real estate,none,own,skilled,none,yes,0,0.09172423581175435,Auto-Approve
-12,1963,4,2,31,2,2,no checking,existing paid,radio/tv,<100,4<=X<7,male single,none,car,none,rent,high qualif/self emp/mgmt,yes,yes,0,0.10376167432010304,Auto-Approve
-48,6224,4,4,50,1,1,0<=X<200,delayed previously,education,<100,>=7,male single,none,no known property,none,for free,skilled,none,yes,1,0.6218931492939329,Human Underwriter Review
-42,4796,4,4,56,1,1,>=200,critical/other existing credit,used car,<100,>=7,male single,none,no known property,none,for free,skilled,none,yes,0,0.39949509027610663,Human Underwriter Review
-12,4675,1,4,20,1,1,no checking,existing paid,used car,no known savings,<1,female div/dep/mar,none,car,none,rent,skilled,none,yes,0,0.21979203828691124,Auto-Approve
-24,1603,4,4,55,1,1,<0,existing paid,radio/tv,<100,>=7,female div/dep/mar,none,car,none,own,skilled,none,yes,0,0.5479428234225,Human Underwriter Review
-15,1905,4,4,40,1,1,>=200,existing paid,education,<100,>=7,male single,none,car,none,rent,high qualif/self emp/mgmt,yes,yes,0,0.38057847508478027,Human Underwriter Review
-24,3149,4,1,22,1,1,<0,existing paid,furniture/equipment,<100,<1,male single,none,no known property,bank,for free,skilled,none,yes,0,0.5968766395947599,Human Underwriter Review
-18,1936,2,4,23,2,1,<0,existing paid,radio/tv,no known savings,4<=X<7,male mar/wid,none,car,none,rent,unskilled resident,none,yes,0,0.42333530312854306,Human Underwriter Review
-6,14896,1,4,68,1,1,<0,existing paid,new car,<100,>=7,male single,none,no known property,bank,own,high qualif/self emp/mgmt,yes,yes,1,0.470963265228548,Human Underwriter Review
-72,5595,2,2,24,1,1,0<=X<200,existing paid,radio/tv,100<=X<500,1<=X<4,male mar/wid,none,car,none,own,skilled,none,yes,1,0.46654131494854817,Human Underwriter Review
-6,250,2,2,41,2,1,no checking,critical/other existing credit,new car,>=1000,1<=X<4,female div/dep/mar,none,real estate,bank,own,unskilled resident,none,yes,0,0.11327668168569445,Auto-Approve
-9,1364,3,4,59,1,1,<0,existing paid,radio/tv,<100,4<=X<7,male single,none,real estate,none,own,skilled,none,yes,0,0.19129922433139698,Auto-Approve
-21,3160,4,3,41,1,1,no checking,existing paid,radio/tv,no known savings,>=7,male single,none,life insurance,none,own,skilled,yes,yes,0,0.10393374204580963,Auto-Approve
-24,3181,4,4,26,1,1,no checking,existing paid,radio/tv,<100,<1,female div/dep/mar,none,life insurance,none,own,skilled,yes,yes,0,0.1703289577376411,Auto-Approve
-24,1246,4,2,23,1,1,0<=X<200,existing paid,new car,<100,<1,male single,none,real estate,stores,own,unskilled resident,none,yes,1,0.6746916940808956,Auto-Decline
-10,2241,1,3,48,2,2,<0,critical/other existing credit,new car,<100,<1,male single,none,real estate,none,rent,unskilled resident,none,no,0,0.14550438662181822,Auto-Approve
-24,937,4,3,27,2,1,no checking,existing paid,retraining,<100,<1,male mar/wid,none,car,none,own,unskilled resident,none,yes,0,0.28603429512295997,Auto-Approve
-12,2012,4,2,61,1,1,no checking,critical/other existing credit,education,no known savings,4<=X<7,female div/dep/mar,none,car,none,own,skilled,none,yes,0,0.1014923703897123,Auto-Approve
-48,7119,3,4,53,2,2,<0,no credits/all paid,furniture/equipment,<100,1<=X<4,male single,none,no known property,none,for free,skilled,none,yes,1,0.7331224685408189,Auto-Decline
-18,2427,4,2,42,2,1,0<=X<200,delayed previously,business,no known savings,>=7,male single,none,life insurance,none,own,skilled,none,yes,0,0.16603392992070093,Auto-Approve
-12,1262,3,2,25,1,1,no checking,existing paid,radio/tv,<100,1<=X<4,male single,none,car,none,own,skilled,none,yes,0,0.12360023680684276,Auto-Approve
-30,6350,4,4,31,1,1,<0,existing paid,furniture/equipment,no known savings,>=7,male single,none,life insurance,none,own,skilled,none,yes,1,0.30898529091600474,Human Underwriter Review
-21,1591,4,3,34,2,1,no checking,delayed previously,furniture/equipment,100<=X<500,4<=X<7,male single,none,real estate,none,own,high qualif/self emp/mgmt,none,yes,0,0.15261385007188227,Auto-Approve
+applicant_id,checking_status,duration,credit_history,purpose,credit_amount,savings_status,employment,installment_commitment,personal_status,other_parties,residence_since,property_magnitude,age,other_payment_plans,housing,existing_credits,job,num_dependents,own_telephone,foreign_worker,true_default,default_probability,decision
+30,0<=X<200,18,existing paid,business,1913,>=1000,<1,3,male mar/wid,none,3,real estate,36,bank,own,1,skilled,1,yes,yes,0,0.20748734711155417,Human Review
+128,0<=X<200,12,critical/other existing credit,used car,1860,<100,unemployed,4,male single,none,2,car,34,none,own,2,high qualif/self emp/mgmt,1,yes,yes,0,0.13387129232915565,Auto-Approve
+289,<0,24,delayed previously,radio/tv,1024,<100,<1,4,male mar/wid,none,4,real estate,48,stores,own,1,skilled,1,none,yes,1,0.6732346120501682,Auto-Decline
+216,<0,18,no credits/all paid,business,3104,<100,4<=X<7,3,male single,none,1,life insurance,31,bank,own,1,skilled,1,yes,yes,0,0.5099331747760006,Human Review
+966,0<=X<200,27,critical/other existing credit,radio/tv,2520,500<=X<1000,1<=X<4,4,male single,none,2,life insurance,23,none,own,2,unskilled resident,1,none,yes,1,0.16103031374635857,Auto-Approve
+346,0<=X<200,13,critical/other existing credit,radio/tv,882,<100,<1,4,male single,guarantor,4,real estate,23,none,own,2,skilled,1,none,yes,0,0.1630144381763861,Auto-Approve
+537,0<=X<200,18,critical/other existing credit,furniture/equipment,3612,<100,>=7,3,female div/dep/mar,none,4,life insurance,37,none,own,1,skilled,1,yes,yes,0,0.16022272741908883,Auto-Approve
+47,<0,6,existing paid,used car,1352,500<=X<1000,unemployed,1,female div/dep/mar,none,2,life insurance,23,none,rent,1,unemp/unskilled non res,1,yes,yes,0,0.14146490722497954,Auto-Approve
+112,0<=X<200,18,existing paid,new car,6260,<100,4<=X<7,3,male single,none,3,real estate,28,none,rent,1,unskilled resident,1,none,yes,0,0.3145037957870735,Human Review
+875,0<=X<200,11,critical/other existing credit,new car,1322,>=1000,1<=X<4,4,female div/dep/mar,none,4,car,40,none,own,2,skilled,1,none,yes,0,0.18973471116912505,Auto-Approve
+46,no checking,36,existing paid,radio/tv,2299,500<=X<1000,>=7,4,male single,none,4,car,39,none,own,1,skilled,1,none,yes,0,0.1071573981800107,Auto-Approve
+668,<0,12,critical/other existing credit,new car,4843,<100,>=7,3,male single,co applicant,4,life insurance,43,none,rent,2,skilled,1,yes,yes,1,0.40811471967795254,Human Review
+234,no checking,4,critical/other existing credit,radio/tv,1544,<100,4<=X<7,2,male single,none,1,real estate,42,none,own,3,unskilled resident,2,none,yes,0,0.09001900776078688,Auto-Approve
+724,no checking,27,existing paid,new car,2570,<100,1<=X<4,3,female div/dep/mar,none,3,real estate,21,none,rent,1,skilled,1,none,yes,1,0.19985825295622375,Human Review
+761,<0,18,critical/other existing credit,furniture/equipment,2124,<100,1<=X<4,4,female div/dep/mar,none,4,real estate,24,none,rent,2,skilled,1,none,yes,1,0.5482470098252415,Human Review
+430,no checking,5,existing paid,business,3448,<100,4<=X<7,1,male single,none,4,real estate,74,none,own,1,unskilled resident,1,none,yes,0,0.0921265017741016,Auto-Approve
+187,0<=X<200,16,critical/other existing credit,new car,1175,<100,unemployed,2,male single,none,3,car,68,none,for free,3,unemp/unskilled non res,1,yes,yes,0,0.47983671012656504,Human Review
+259,no checking,11,critical/other existing credit,radio/tv,1154,100<=X<500,unemployed,4,female div/dep/mar,none,4,real estate,57,none,own,3,unskilled resident,1,none,yes,0,0.09442215537863793,Auto-Approve
+571,no checking,30,critical/other existing credit,radio/tv,5954,<100,4<=X<7,3,male single,co applicant,2,car,38,none,own,1,skilled,1,none,yes,0,0.11413338117456541,Auto-Approve
+681,no checking,12,existing paid,radio/tv,2279,no known savings,1<=X<4,4,male single,none,4,no known property,37,none,for free,1,skilled,1,yes,yes,0,0.10705709974263004,Auto-Approve
+514,no checking,24,existing paid,new car,2255,no known savings,<1,4,male single,none,1,life insurance,54,none,own,1,skilled,1,none,yes,0,0.184065131830895,Auto-Approve
+877,no checking,36,existing paid,radio/tv,3595,<100,>=7,4,male single,none,2,car,28,none,own,1,skilled,1,none,yes,0,0.11887345248700983,Auto-Approve
+412,no checking,12,critical/other existing credit,business,2292,<100,unemployed,4,male single,none,2,car,42,stores,own,2,high qualif/self emp/mgmt,1,yes,yes,1,0.10904216007220652,Auto-Approve
+570,<0,24,existing paid,furniture/equipment,3234,<100,<1,4,female div/dep/mar,none,4,real estate,23,none,rent,1,unskilled resident,1,yes,yes,1,0.7402344918605875,Auto-Decline
+801,0<=X<200,18,critical/other existing credit,radio/tv,1795,<100,>=7,3,female div/dep/mar,guarantor,4,real estate,48,bank,rent,2,unskilled resident,1,yes,yes,0,0.4687005828343275,Human Review
+779,0<=X<200,18,existing paid,repairs,3872,<100,unemployed,2,female div/dep/mar,none,4,car,67,none,own,1,skilled,1,yes,yes,0,0.3052449922877077,Human Review
+159,no checking,6,critical/other existing credit,radio/tv,1898,no known savings,1<=X<4,1,male single,none,2,real estate,34,none,own,2,unskilled resident,2,none,yes,0,0.09149508298482631,Auto-Approve
+562,>=200,6,delayed previously,radio/tv,683,<100,<1,2,female div/dep/mar,none,1,life insurance,29,bank,own,1,skilled,1,none,yes,0,0.25474010208562925,Human Review
+683,no checking,24,critical/other existing credit,radio/tv,5103,<100,<1,3,male mar/wid,none,3,no known property,47,none,for free,3,skilled,1,yes,yes,0,0.2115685613466706,Human Review
+85,no checking,12,critical/other existing credit,business,1412,<100,1<=X<4,4,female div/dep/mar,guarantor,2,real estate,29,none,own,2,high qualif/self emp/mgmt,1,yes,yes,0,0.09668526953432807,Auto-Approve
+551,no checking,6,all paid,radio/tv,1750,500<=X<1000,>=7,2,male single,none,4,life insurance,45,bank,own,1,unskilled resident,2,none,yes,0,0.13944657461735963,Auto-Approve
+329,0<=X<200,6,existing paid,radio/tv,1068,<100,>=7,4,male single,none,4,car,28,none,own,1,skilled,2,none,yes,0,0.14803791843460998,Auto-Approve
+122,no checking,12,existing paid,furniture/equipment,1768,<100,1<=X<4,3,male single,none,2,real estate,24,none,rent,1,unskilled resident,1,none,yes,0,0.1271542320918252,Auto-Approve
+887,0<=X<200,48,existing paid,business,15672,<100,1<=X<4,2,male single,none,2,car,23,none,own,1,skilled,1,yes,yes,1,0.7567528642000335,Auto-Decline
+671,no checking,36,existing paid,business,5742,100<=X<500,4<=X<7,2,male single,none,2,car,31,none,own,2,skilled,1,yes,yes,0,0.1076953125608347,Auto-Approve
+678,<0,24,existing paid,radio/tv,2384,<100,>=7,4,male single,none,4,real estate,64,bank,rent,1,unskilled resident,1,none,yes,0,0.7511181585593684,Auto-Decline
+338,<0,24,existing paid,furniture/equipment,4169,<100,1<=X<4,4,male single,none,4,life insurance,28,none,own,1,skilled,1,none,yes,0,0.7400780679054925,Auto-Decline
+11,<0,48,existing paid,business,4308,<100,<1,3,female div/dep/mar,none,4,life insurance,24,none,rent,1,skilled,1,none,yes,1,0.8602063354081908,Auto-Decline
+21,<0,6,existing paid,radio/tv,2647,500<=X<1000,1<=X<4,2,male single,none,3,real estate,44,none,rent,1,skilled,2,none,yes,0,0.12569440862463904,Auto-Approve
+818,<0,36,existing paid,other,15857,<100,unemployed,2,male div/sep,co applicant,3,car,43,none,own,1,high qualif/self emp/mgmt,1,none,yes,0,0.8225984399043824,Auto-Decline
+858,<0,15,existing paid,new car,3959,<100,1<=X<4,3,female div/dep/mar,none,2,life insurance,29,none,own,1,skilled,1,yes,yes,1,0.32403434248283647,Human Review
+273,0<=X<200,48,existing paid,radio/tv,3060,<100,4<=X<7,4,male single,none,4,real estate,28,none,own,2,skilled,1,none,yes,1,0.32857977713204306,Human Review
+317,0<=X<200,24,existing paid,furniture/equipment,4351,no known savings,1<=X<4,1,female div/dep/mar,none,4,life insurance,48,none,own,1,unskilled resident,1,yes,yes,0,0.2290738972757204,Human Review
+373,no checking,60,critical/other existing credit,new car,13756,no known savings,>=7,2,male single,none,4,no known property,63,bank,for free,1,high qualif/self emp/mgmt,1,yes,yes,0,0.3685842885501556,Human Review
+729,>=200,24,critical/other existing credit,business,1275,>=1000,1<=X<4,2,male div/sep,none,4,real estate,36,none,own,2,skilled,1,yes,yes,0,0.1313859012748362,Auto-Approve
+933,no checking,12,critical/other existing credit,radio/tv,522,500<=X<1000,>=7,4,male single,none,4,life insurance,42,none,own,2,skilled,2,yes,yes,0,0.09578056729359001,Auto-Approve
+831,<0,18,existing paid,new car,1216,<100,<1,4,female div/dep/mar,none,3,car,23,none,rent,1,skilled,1,yes,yes,1,0.8282140124222711,Auto-Decline
+739,0<=X<200,30,no credits/all paid,business,4280,100<=X<500,1<=X<4,4,female div/dep/mar,none,4,car,26,none,rent,2,unskilled resident,1,none,yes,1,0.7748760059009356,Auto-Decline
+277,<0,12,existing paid,furniture/equipment,1262,no known savings,>=7,2,male div/sep,none,4,life insurance,49,none,own,1,unskilled resident,1,yes,yes,0,0.2758524611532148,Human Review
+435,0<=X<200,12,existing paid,radio/tv,1484,no known savings,1<=X<4,2,male mar/wid,none,1,real estate,25,none,own,1,skilled,1,yes,yes,1,0.12205727182357505,Auto-Approve
+6,no checking,24,existing paid,furniture/equipment,2835,500<=X<1000,>=7,3,male single,none,4,life insurance,53,none,own,1,skilled,1,none,yes,0,0.1133089477847388,Auto-Approve
+276,no checking,18,critical/other existing credit,radio/tv,2404,<100,1<=X<4,2,female div/dep/mar,none,2,car,26,none,own,2,skilled,1,none,yes,0,0.10892220719138328,Auto-Approve
+330,<0,24,critical/other existing credit,used car,6615,<100,unemployed,2,male single,none,4,no known property,75,none,for free,2,high qualif/self emp/mgmt,1,yes,yes,0,0.1675000873003301,Auto-Approve
+1,0<=X<200,48,existing paid,radio/tv,5951,<100,1<=X<4,2,female div/dep/mar,none,2,real estate,22,none,own,1,skilled,1,none,yes,1,0.327929982421171,Human Review
+166,<0,18,existing paid,furniture/equipment,1131,<100,unemployed,4,female div/dep/mar,none,2,car,33,none,own,1,skilled,1,none,yes,1,0.7986142094601144,Auto-Decline
+796,<0,18,existing paid,used car,7511,no known savings,>=7,1,male single,none,4,life insurance,51,none,for free,1,skilled,2,yes,yes,1,0.13626190611340627,Auto-Approve
+473,no checking,6,existing paid,retraining,1238,no known savings,unemployed,4,male single,none,4,life insurance,36,none,own,1,high qualif/self emp/mgmt,2,yes,yes,0,0.10017780155680509,Auto-Approve
+138,0<=X<200,15,critical/other existing credit,radio/tv,2728,no known savings,4<=X<7,4,male single,guarantor,2,real estate,35,bank,own,3,skilled,1,yes,yes,0,0.12487318040404917,Auto-Approve
+199,0<=X<200,18,delayed previously,furniture/equipment,4297,<100,>=7,4,male div/sep,none,3,no known property,40,none,own,1,high qualif/self emp/mgmt,1,yes,yes,1,0.6754399830408383,Auto-Decline
+840,<0,36,existing paid,furniture/equipment,5179,<100,4<=X<7,4,male single,none,2,life insurance,29,none,own,1,skilled,1,none,yes,1,0.7487303451615297,Auto-Decline
+936,>=200,9,existing paid,radio/tv,745,<100,1<=X<4,3,female div/dep/mar,none,2,real estate,28,none,own,1,unskilled resident,1,none,yes,1,0.17713977042495901,Auto-Approve
+853,<0,18,all paid,new car,1442,<100,4<=X<7,4,male single,none,4,no known property,32,none,for free,2,unskilled resident,2,none,yes,1,0.8229271237383607,Auto-Decline
+43,<0,30,critical/other existing credit,used car,6187,100<=X<500,4<=X<7,1,male mar/wid,none,4,car,24,none,rent,2,skilled,1,none,yes,0,0.20625998716068675,Human Review
+431,0<=X<200,24,existing paid,other,11328,<100,1<=X<4,2,male single,co applicant,3,car,29,bank,own,2,high qualif/self emp/mgmt,1,yes,yes,1,0.7657782195720398,Auto-Decline
+647,no checking,12,existing paid,new car,1386,500<=X<1000,1<=X<4,2,female div/dep/mar,none,2,life insurance,26,none,own,1,skilled,1,none,yes,1,0.10687538686422247,Auto-Approve
+383,>=200,12,existing paid,new car,1330,<100,<1,4,male single,none,1,real estate,26,none,own,1,skilled,1,none,yes,0,0.508824094448658,Human Review
+803,no checking,12,critical/other existing credit,radio/tv,976,no known savings,>=7,4,male single,none,4,car,35,none,own,2,skilled,1,none,yes,0,0.09508355631218764,Auto-Approve
+817,no checking,6,critical/other existing credit,radio/tv,1554,<100,4<=X<7,1,female div/dep/mar,none,2,car,24,none,rent,2,skilled,1,yes,yes,0,0.09182790241345731,Auto-Approve
+915,0<=X<200,48,no credits/all paid,other,18424,<100,1<=X<4,1,female div/dep/mar,none,2,life insurance,32,bank,own,1,high qualif/self emp/mgmt,1,yes,no,1,0.7127585321392567,Auto-Decline
+141,0<=X<200,36,existing paid,radio/tv,4795,<100,<1,4,female div/dep/mar,none,1,no known property,30,none,own,1,high qualif/self emp/mgmt,1,yes,yes,0,0.8016739137401341,Auto-Decline
+236,0<=X<200,6,existing paid,new car,14555,no known savings,unemployed,1,male single,none,2,life insurance,23,none,own,1,unemp/unskilled non res,1,yes,yes,1,0.3070665591987184,Human Review
+944,<0,15,existing paid,furniture/equipment,1845,<100,<1,4,female div/dep/mar,guarantor,1,life insurance,46,none,rent,1,skilled,1,none,yes,0,0.31176749864105596,Human Review
+433,no checking,24,critical/other existing credit,repairs,2058,<100,1<=X<4,4,male div/sep,none,2,real estate,33,none,own,2,skilled,1,yes,yes,0,0.13126117092945724,Auto-Approve
+463,0<=X<200,12,existing paid,retraining,754,no known savings,>=7,4,male single,none,4,life insurance,38,none,own,2,skilled,1,none,yes,0,0.43549986143499386,Human Review
+931,0<=X<200,9,existing paid,radio/tv,1670,<100,<1,4,female div/dep/mar,none,2,car,22,none,own,1,skilled,1,yes,yes,1,0.23274028972918784,Human Review
+506,>=200,15,critical/other existing credit,used car,2360,500<=X<1000,1<=X<4,2,male single,none,2,car,36,none,own,1,skilled,1,yes,yes,0,0.09813710366064397,Auto-Approve
+799,0<=X<200,9,existing paid,new car,1549,no known savings,<1,4,male single,none,2,real estate,35,none,own,1,unemp/unskilled non res,1,none,yes,0,0.19302087603405457,Human Review
+228,no checking,9,existing paid,radio/tv,1478,<100,4<=X<7,4,male single,none,2,car,22,none,own,1,skilled,1,none,yes,1,0.09779339370159319,Auto-Approve
+235,<0,24,existing paid,radio/tv,1823,<100,unemployed,4,male single,none,2,car,30,stores,own,1,high qualif/self emp/mgmt,2,none,yes,1,0.6903799919695119,Auto-Decline
+608,no checking,18,existing paid,radio/tv,2051,<100,<1,4,male single,none,1,real estate,33,none,own,1,skilled,1,none,yes,0,0.23496067119317413,Human Review
+528,<0,36,existing paid,radio/tv,2302,<100,1<=X<4,4,male div/sep,none,4,car,31,none,rent,1,skilled,1,none,yes,1,0.7745671776349232,Auto-Decline
+682,no checking,15,delayed previously,radio/tv,1478,<100,1<=X<4,4,male mar/wid,none,3,real estate,33,bank,own,2,skilled,1,none,yes,0,0.16469397835930463,Auto-Approve
+653,0<=X<200,36,delayed previously,new car,8086,100<=X<500,>=7,2,male single,none,4,car,42,none,own,4,high qualif/self emp/mgmt,1,yes,yes,1,0.30911290896924054,Human Review
+532,no checking,12,delayed previously,used car,1503,<100,1<=X<4,4,male mar/wid,none,4,real estate,41,none,rent,1,skilled,1,none,yes,0,0.11831295758755977,Auto-Approve
+171,no checking,12,existing paid,furniture/equipment,763,<100,1<=X<4,4,female div/dep/mar,none,1,real estate,26,none,own,1,skilled,1,yes,yes,0,0.12102935223565023,Auto-Approve
+665,no checking,24,critical/other existing credit,other,6314,<100,unemployed,4,male single,co applicant,2,no known property,27,bank,own,2,high qualif/self emp/mgmt,1,yes,yes,0,0.4021095079037945,Human Review
+524,0<=X<200,18,existing paid,radio/tv,1113,<100,1<=X<4,4,female div/dep/mar,guarantor,4,real estate,26,none,own,1,unskilled resident,2,none,yes,0,0.21494937423615057,Human Review
+379,no checking,6,critical/other existing credit,new car,362,100<=X<500,1<=X<4,4,female div/dep/mar,none,4,car,52,none,own,2,unskilled resident,1,none,yes,0,0.09520790482737161,Auto-Approve
+548,<0,12,all paid,radio/tv,626,<100,1<=X<4,4,female div/dep/mar,none,4,real estate,24,bank,own,1,unskilled resident,1,none,yes,1,0.41469909272764194,Human Review
+541,no checking,24,delayed previously,new car,2032,<100,>=7,4,male single,none,4,no known property,60,none,for free,2,skilled,1,yes,yes,0,0.31619692973740826,Human Review
+938,0<=X<200,60,existing paid,education,6288,<100,1<=X<4,4,male single,none,4,no known property,42,none,for free,1,skilled,1,none,yes,1,0.7259316919133167,Auto-Decline
+337,<0,15,existing paid,domestic appliance,1275,no known savings,1<=X<4,4,female div/dep/mar,none,2,car,24,none,rent,1,skilled,1,none,yes,1,0.6711091924451601,Auto-Decline
+663,0<=X<200,6,delayed previously,furniture/equipment,1050,<100,unemployed,4,male single,none,1,life insurance,35,stores,own,2,high qualif/self emp/mgmt,1,yes,yes,0,0.20652902987140456,Human Review
+854,no checking,36,delayed previously,new car,10875,<100,>=7,2,male single,none,2,car,45,none,own,2,skilled,2,yes,yes,0,0.3078317510080126,Human Review
+308,0<=X<200,8,existing paid,furniture/equipment,1237,<100,1<=X<4,3,female div/dep/mar,none,4,real estate,24,none,own,1,skilled,1,none,yes,1,0.1239951558013941,Auto-Approve
+662,no checking,21,existing paid,furniture/equipment,2241,<100,>=7,4,male single,none,2,real estate,50,none,own,2,skilled,1,none,yes,0,0.17234422243168118,Auto-Approve
+832,<0,45,no credits/all paid,business,11816,<100,>=7,2,male single,none,4,car,29,none,rent,2,skilled,1,none,yes,1,0.8576077931370424,Auto-Decline
+192,0<=X<200,27,existing paid,business,3915,<100,1<=X<4,4,male single,none,2,car,36,none,own,1,skilled,2,yes,yes,1,0.3791692779507742,Human Review
+804,0<=X<200,12,existing paid,new car,7472,no known savings,unemployed,1,female div/dep/mar,none,2,real estate,24,none,rent,1,unemp/unskilled non res,1,none,yes,0,0.2535226824528182,Human Review
+282,>=200,18,all paid,radio/tv,1445,no known savings,4<=X<7,4,male single,none,4,car,49,bank,own,1,unskilled resident,1,none,yes,0,0.20766470510678087,Human Review
+115,no checking,48,critical/other existing credit,radio/tv,3578,no known savings,>=7,4,male single,none,1,real estate,47,none,own,1,skilled,1,yes,yes,0,0.09669069802931515,Auto-Approve
+372,no checking,10,critical/other existing credit,furniture/equipment,2146,<100,<1,1,female div/dep/mar,none,3,real estate,23,none,rent,2,skilled,1,none,yes,0,0.14378681953482653,Auto-Approve
+856,no checking,10,existing paid,retraining,894,no known savings,4<=X<7,4,female div/dep/mar,none,3,life insurance,40,none,own,1,skilled,1,yes,yes,0,0.10795547604904418,Auto-Approve
+844,no checking,18,existing paid,furniture/equipment,3422,<100,>=7,4,male single,none,4,life insurance,47,bank,own,3,skilled,2,yes,yes,0,0.3693960322897113,Human Review
+715,no checking,30,critical/other existing credit,used car,7596,no known savings,>=7,1,male single,none,4,car,63,none,own,2,skilled,1,none,yes,0,0.09471358136261515,Auto-Approve
+83,<0,24,existing paid,other,1755,<100,>=7,4,female div/dep/mar,guarantor,4,real estate,58,none,own,1,unskilled resident,1,yes,yes,0,0.30420624689854364,Human Review
+845,0<=X<200,21,existing paid,furniture/equipment,3976,no known savings,4<=X<7,2,male single,none,3,car,35,none,own,1,skilled,1,yes,yes,0,0.12131139899769461,Auto-Approve
+709,0<=X<200,9,existing paid,radio/tv,2118,<100,1<=X<4,2,male single,none,2,real estate,37,none,own,1,unskilled resident,2,none,yes,0,0.15123823746153447,Auto-Approve
+38,>=200,10,existing paid,domestic appliance,1225,<100,1<=X<4,2,male single,none,2,car,37,none,own,1,skilled,1,yes,yes,0,0.2054997367403839,Human Review
+598,no checking,18,critical/other existing credit,new car,2775,<100,4<=X<7,2,male single,none,2,life insurance,31,bank,own,2,skilled,1,none,yes,1,0.24067277023320377,Human Review
+304,no checking,48,critical/other existing credit,new car,10127,500<=X<1000,1<=X<4,2,male single,none,2,no known property,44,bank,for free,1,skilled,1,none,yes,1,0.3954815609472358,Human Review
+190,no checking,24,existing paid,business,4591,>=1000,1<=X<4,2,male single,none,3,life insurance,54,none,own,3,high qualif/self emp/mgmt,1,yes,yes,1,0.1271468593469798,Auto-Approve
+658,0<=X<200,30,no credits/all paid,business,4221,<100,1<=X<4,2,female div/dep/mar,none,1,car,28,none,own,2,skilled,1,none,yes,0,0.6654811476415496,Auto-Decline
+219,no checking,10,existing paid,new car,1364,<100,1<=X<4,2,female div/dep/mar,none,4,car,64,none,own,1,skilled,1,yes,yes,0,0.11804062092985416,Auto-Approve
+717,no checking,18,existing paid,radio/tv,1505,<100,1<=X<4,4,male single,none,2,no known property,32,none,for free,1,high qualif/self emp/mgmt,1,yes,yes,0,0.1332763319958012,Auto-Approve
+89,<0,12,no credits/all paid,repairs,1108,<100,4<=X<7,4,male single,none,3,real estate,28,none,own,2,skilled,1,none,yes,1,0.5765523382343011,Human Review
+194,0<=X<200,45,existing paid,radio/tv,3031,100<=X<500,1<=X<4,4,male single,guarantor,4,life insurance,21,none,rent,1,skilled,1,none,yes,1,0.31647105240355866,Human Review
+133,no checking,18,existing paid,furniture/equipment,1984,<100,1<=X<4,4,male single,none,4,no known property,47,bank,for free,2,skilled,1,none,yes,0,0.6484489996329424,Auto-Decline
+455,no checking,24,existing paid,used car,2679,<100,<1,4,female div/dep/mar,none,1,no known property,29,none,own,1,high qualif/self emp/mgmt,1,yes,yes,0,0.12692562108062708,Auto-Approve
+664,>=200,6,critical/other existing credit,education,1047,<100,1<=X<4,2,female div/dep/mar,none,4,life insurance,50,none,own,1,unskilled resident,1,none,yes,0,0.16877800367544585,Auto-Approve
+793,>=200,24,existing paid,furniture/equipment,2892,<100,>=7,3,male div/sep,none,4,no known property,51,none,for free,1,skilled,1,none,yes,0,0.39610035816365835,Human Review
+129,<0,12,critical/other existing credit,new car,3499,<100,1<=X<4,3,female div/dep/mar,co applicant,2,real estate,29,none,own,2,skilled,1,none,yes,1,0.11683838764303787,Auto-Approve
+142,<0,27,existing paid,radio/tv,3416,<100,1<=X<4,3,male single,none,2,car,27,none,own,1,high qualif/self emp/mgmt,1,none,yes,0,0.6155207401306573,Auto-Decline
+657,no checking,48,existing paid,radio/tv,10222,no known savings,4<=X<7,4,male single,none,3,car,37,stores,own,1,skilled,1,yes,yes,0,0.13487303729876116,Auto-Approve
+477,>=200,24,existing paid,radio/tv,5152,<100,4<=X<7,4,male single,none,2,car,25,bank,own,1,skilled,1,none,yes,0,0.47481280167724416,Human Review
+806,0<=X<200,6,existing paid,radio/tv,590,<100,<1,3,male mar/wid,none,3,real estate,26,none,own,1,unskilled resident,1,none,no,0,0.12331250078274579,Auto-Approve
+698,no checking,18,critical/other existing credit,radio/tv,1800,<100,1<=X<4,4,male single,none,2,car,24,none,own,2,skilled,1,none,yes,0,0.11510816534987946,Auto-Approve
+620,0<=X<200,21,critical/other existing credit,business,3652,<100,4<=X<7,2,male single,none,3,life insurance,27,none,own,2,skilled,1,none,yes,0,0.13863399100816387,Auto-Approve
+347,0<=X<200,24,existing paid,radio/tv,3758,500<=X<1000,unemployed,1,female div/dep/mar,none,4,no known property,23,none,rent,1,unemp/unskilled non res,1,none,yes,0,0.3259220289854688,Human Review
+257,<0,12,all paid,radio/tv,2149,<100,1<=X<4,4,male div/sep,none,1,no known property,29,none,for free,1,skilled,1,none,yes,1,0.5504746428251519,Human Review
+70,no checking,36,existing paid,used car,8133,<100,1<=X<4,1,female div/dep/mar,none,2,life insurance,30,bank,own,1,skilled,1,none,yes,0,0.4366762840535195,Human Review
+404,0<=X<200,18,delayed previously,new car,2899,no known savings,>=7,4,male single,none,4,car,43,none,own,1,skilled,2,none,yes,0,0.1819217074201701,Auto-Approve
+395,0<=X<200,39,delayed previously,education,11760,100<=X<500,4<=X<7,2,male single,none,3,no known property,32,none,rent,1,skilled,1,yes,yes,0,0.5518274507436967,Human Review
+221,<0,12,existing paid,education,1200,no known savings,1<=X<4,4,female div/dep/mar,none,4,life insurance,23,bank,rent,1,skilled,1,yes,yes,0,0.5963398443292783,Human Review
+594,<0,24,all paid,other,1358,no known savings,>=7,4,male single,none,3,car,40,stores,own,1,high qualif/self emp/mgmt,1,yes,yes,1,0.46155266959878,Human Review
+751,<0,18,existing paid,new car,976,<100,<1,1,female div/dep/mar,none,2,car,23,none,own,1,unskilled resident,1,none,yes,1,0.7071614665790268,Auto-Decline
+794,no checking,24,existing paid,furniture/equipment,3062,500<=X<1000,>=7,4,male single,none,3,no known property,32,none,rent,1,skilled,1,yes,yes,0,0.1392793727322506,Auto-Approve
+800,no checking,24,critical/other existing credit,education,1597,<100,>=7,4,male single,none,4,no known property,54,none,for free,2,skilled,2,none,yes,0,0.25392118501304495,Human Review
+802,<0,20,critical/other existing credit,furniture/equipment,4272,<100,>=7,1,female div/dep/mar,none,4,life insurance,24,none,own,2,skilled,1,none,yes,0,0.4203655902681157,Human Review
+587,<0,12,existing paid,furniture/equipment,1289,<100,1<=X<4,4,male single,guarantor,1,life insurance,21,none,own,1,unskilled resident,1,none,yes,0,0.24794465256129622,Human Review
+465,<0,24,existing paid,used car,2924,<100,1<=X<4,3,male single,guarantor,4,no known property,63,bank,own,1,skilled,2,yes,yes,0,0.25746673562171685,Human Review
+953,no checking,36,existing paid,furniture/equipment,10974,<100,unemployed,4,female div/dep/mar,none,2,car,26,none,own,2,high qualif/self emp/mgmt,1,yes,yes,1,0.6500636054183224,Auto-Decline
+772,no checking,21,critical/other existing credit,used car,3275,<100,>=7,1,male single,none,4,car,36,none,own,1,high qualif/self emp/mgmt,1,yes,yes,0,0.09500533525162007,Auto-Approve
+890,<0,27,critical/other existing credit,business,2442,<100,>=7,4,male single,none,4,car,43,stores,own,4,high qualif/self emp/mgmt,2,yes,yes,0,0.27550839770934576,Human Review
+691,0<=X<200,15,existing paid,repairs,2631,100<=X<500,1<=X<4,3,female div/dep/mar,none,2,real estate,25,none,own,1,unskilled resident,1,none,yes,0,0.19116281771563676,Human Review
+510,<0,12,existing paid,new car,759,<100,4<=X<7,4,male single,none,2,real estate,26,none,own,1,skilled,1,none,yes,1,0.6757330512319014,Auto-Decline
+544,no checking,12,critical/other existing credit,new car,1255,<100,>=7,4,male single,none,4,real estate,61,none,own,2,unskilled resident,1,none,yes,0,0.09973692810226775,Auto-Approve
+523,no checking,24,existing paid,used car,3488,100<=X<500,4<=X<7,3,female div/dep/mar,none,4,car,23,none,own,1,skilled,1,none,yes,0,0.09174535223624965,Auto-Approve
+791,no checking,24,existing paid,used car,6313,no known savings,>=7,3,male single,none,4,car,41,none,own,1,high qualif/self emp/mgmt,2,yes,yes,0,0.100698104606955,Auto-Approve
+485,0<=X<200,6,delayed previously,new car,1209,<100,unemployed,4,male single,none,4,life insurance,47,none,own,1,high qualif/self emp/mgmt,1,yes,yes,1,0.2174940786343933,Human Review
+941,no checking,10,existing paid,new car,1546,<100,1<=X<4,3,male single,none,2,real estate,31,none,own,1,unskilled resident,2,none,no,0,0.10511525168011648,Auto-Approve
+947,no checking,12,existing paid,new car,2859,no known savings,unemployed,4,male single,none,4,no known property,38,none,own,1,high qualif/self emp/mgmt,1,yes,yes,0,0.11339640181877965,Auto-Approve
+220,0<=X<200,12,existing paid,radio/tv,625,<100,<1,4,male mar/wid,guarantor,1,real estate,26,bank,own,1,unskilled resident,1,none,yes,0,0.3155806428263813,Human Review
+696,0<=X<200,12,existing paid,radio/tv,1103,<100,4<=X<7,4,male single,guarantor,3,real estate,29,none,own,2,skilled,1,none,no,0,0.13277501961092816,Auto-Approve
+746,<0,15,existing paid,new car,2511,<100,unemployed,1,female div/dep/mar,none,4,car,23,none,rent,1,skilled,1,none,yes,0,0.463986017256082,Human Review
+107,0<=X<200,12,existing paid,new car,6078,<100,4<=X<7,2,male single,none,2,car,32,none,own,1,skilled,1,none,yes,0,0.29960507923304186,Human Review
+996,<0,30,existing paid,used car,3857,<100,1<=X<4,4,male div/sep,none,4,life insurance,40,none,own,1,high qualif/self emp/mgmt,1,yes,yes,0,0.2809642179611454,Human Review
+921,no checking,48,delayed previously,radio/tv,12749,500<=X<1000,4<=X<7,4,male single,none,1,car,37,none,own,1,high qualif/self emp/mgmt,1,yes,yes,0,0.22098995577879785,Human Review
+263,no checking,12,critical/other existing credit,education,2748,<100,>=7,2,female div/dep/mar,none,4,no known property,57,bank,for free,3,unskilled resident,1,none,yes,0,0.22901501043236291,Human Review
+13,<0,24,critical/other existing credit,new car,1199,<100,>=7,4,male single,none,4,car,60,none,own,2,unskilled resident,1,none,yes,1,0.5345652311311491,Human Review
+375,<0,48,all paid,business,7685,<100,4<=X<7,2,female div/dep/mar,guarantor,4,car,37,none,rent,1,skilled,1,none,yes,1,0.4719056528922237,Human Review
+974,no checking,30,critical/other existing credit,radio/tv,2831,<100,1<=X<4,4,female div/dep/mar,none,2,car,33,none,own,1,skilled,1,yes,yes,0,0.10734357105032426,Auto-Approve
+998,<0,45,existing paid,radio/tv,1845,<100,1<=X<4,4,male single,none,4,no known property,23,none,for free,1,skilled,1,yes,yes,1,0.8173072360809635,Auto-Decline
+283,no checking,15,critical/other existing credit,furniture/equipment,1520,no known savings,>=7,4,male single,none,4,life insurance,63,none,own,1,skilled,1,none,yes,0,0.09571423510926445,Auto-Approve
+134,no checking,60,existing paid,radio/tv,10144,100<=X<500,4<=X<7,2,female div/dep/mar,none,4,real estate,21,none,own,1,skilled,1,yes,yes,0,0.13365905424551752,Auto-Approve
+78,no checking,54,no credits/all paid,used car,9436,no known savings,1<=X<4,2,male single,none,2,life insurance,39,none,own,1,unskilled resident,2,none,yes,0,0.11086143049647376,Auto-Approve
+336,0<=X<200,13,existing paid,radio/tv,2101,<100,<1,2,female div/dep/mar,guarantor,4,life insurance,23,none,own,1,unskilled resident,1,none,yes,0,0.17220932662106522,Auto-Approve
+353,<0,12,no credits/all paid,radio/tv,6199,<100,1<=X<4,4,male single,none,2,life insurance,28,none,rent,2,skilled,1,yes,yes,1,0.6423935392788,Auto-Decline
+182,<0,21,all paid,new car,1647,no known savings,1<=X<4,4,male single,none,2,life insurance,40,none,own,2,unskilled resident,2,none,yes,1,0.4939109293504922,Human Review
+297,no checking,10,existing paid,new car,1287,no known savings,>=7,4,male single,co applicant,2,life insurance,45,none,own,1,unskilled resident,1,none,no,0,0.24303293320303165,Human Review
+563,0<=X<200,36,existing paid,new car,12389,no known savings,1<=X<4,1,male single,none,4,no known property,37,none,for free,1,skilled,1,yes,yes,1,0.441332731817186,Human Review
+534,no checking,24,existing paid,radio/tv,3105,no known savings,<1,4,male single,none,2,car,25,none,own,2,skilled,1,none,yes,0,0.15470323690466573,Auto-Approve
+167,0<=X<200,11,existing paid,furniture/equipment,1577,>=1000,<1,4,female div/dep/mar,none,1,real estate,20,none,own,1,skilled,1,none,yes,0,0.14948217759704102,Auto-Approve
+2,no checking,12,critical/other existing credit,education,2096,<100,4<=X<7,2,male single,none,3,real estate,49,none,own,1,unskilled resident,2,none,yes,0,0.10661295793754626,Auto-Approve
+28,0<=X<200,7,existing paid,radio/tv,2415,<100,1<=X<4,3,male single,guarantor,2,real estate,34,none,own,1,skilled,1,none,yes,0,0.09596374475227998,Auto-Approve
+993,<0,36,existing paid,furniture/equipment,3959,<100,unemployed,4,male single,none,3,life insurance,30,none,own,1,high qualif/self emp/mgmt,1,yes,yes,0,0.6987035968875324,Auto-Decline
+860,no checking,24,critical/other existing credit,used car,5804,>=1000,1<=X<4,4,male single,none,2,real estate,27,none,own,2,skilled,1,none,yes,0,0.09178354804231216,Auto-Approve
+178,no checking,12,existing paid,radio/tv,1963,<100,4<=X<7,4,male single,none,2,car,31,none,rent,2,high qualif/self emp/mgmt,2,yes,yes,0,0.10541804392210143,Auto-Approve
+788,0<=X<200,48,delayed previously,education,6224,<100,>=7,4,male single,none,4,no known property,50,none,for free,1,skilled,1,none,yes,1,0.6667771224981702,Auto-Decline
+293,>=200,42,critical/other existing credit,used car,4796,<100,>=7,4,male single,none,4,no known property,56,none,for free,1,skilled,1,none,yes,0,0.38418709386641575,Human Review
+296,no checking,12,existing paid,used car,4675,no known savings,<1,1,female div/dep/mar,none,4,car,20,none,rent,1,skilled,1,none,yes,0,0.18490677280360251,Auto-Approve
+261,<0,24,existing paid,radio/tv,1603,<100,>=7,4,female div/dep/mar,none,4,car,55,none,own,1,skilled,1,none,yes,0,0.5373496140442648,Human Review
+699,>=200,15,existing paid,education,1905,<100,>=7,4,male single,none,4,car,40,none,rent,1,high qualif/self emp/mgmt,1,yes,yes,0,0.3478772512051705,Human Review
+229,<0,24,existing paid,furniture/equipment,3149,<100,<1,4,male single,none,1,no known property,22,bank,for free,1,skilled,1,none,yes,0,0.742787014511891,Auto-Decline
+992,<0,18,existing paid,radio/tv,1936,no known savings,4<=X<7,2,male mar/wid,none,4,car,23,none,rent,2,unskilled resident,1,none,yes,0,0.2851776536514362,Human Review
+917,<0,6,existing paid,new car,14896,<100,>=7,1,male single,none,4,no known property,68,bank,own,1,high qualif/self emp/mgmt,1,yes,yes,1,0.6265017449589528,Auto-Decline
+677,0<=X<200,72,existing paid,radio/tv,5595,100<=X<500,1<=X<4,2,male mar/wid,none,2,car,24,none,own,1,skilled,1,none,yes,1,0.2725964252110203,Human Review
+725,no checking,6,critical/other existing credit,new car,250,>=1000,1<=X<4,2,female div/dep/mar,none,2,real estate,41,bank,own,2,unskilled resident,1,none,yes,0,0.11291372161415368,Auto-Approve
+848,<0,9,existing paid,radio/tv,1364,<100,4<=X<7,3,male single,none,4,real estate,59,none,own,1,skilled,1,none,yes,0,0.2189156685286816,Human Review
+742,no checking,21,existing paid,radio/tv,3160,no known savings,>=7,4,male single,none,3,life insurance,41,none,own,1,skilled,1,yes,yes,0,0.10622197468188473,Auto-Approve
+64,no checking,24,existing paid,radio/tv,3181,<100,<1,4,female div/dep/mar,none,4,life insurance,26,none,own,1,skilled,1,yes,yes,0,0.14705754449920372,Auto-Approve
+355,0<=X<200,24,existing paid,new car,1246,<100,<1,4,male single,none,2,real estate,23,stores,own,1,unskilled resident,1,none,yes,1,0.7553282650613252,Auto-Decline
+22,<0,10,critical/other existing credit,new car,2241,<100,<1,1,male single,none,3,real estate,48,none,rent,2,unskilled resident,2,none,no,0,0.2150066498562159,Human Review
+579,no checking,24,existing paid,retraining,937,<100,<1,4,male mar/wid,none,3,car,27,none,own,2,unskilled resident,1,none,yes,0,0.26199156659866846,Human Review
+96,no checking,12,critical/other existing credit,education,2012,no known savings,4<=X<7,4,female div/dep/mar,none,2,car,61,none,own,1,skilled,1,none,yes,0,0.10465201297885976,Auto-Approve
+522,<0,48,no credits/all paid,furniture/equipment,7119,<100,1<=X<4,3,male single,none,4,no known property,53,none,for free,2,skilled,2,none,yes,1,0.8420904378339737,Auto-Decline
+977,0<=X<200,18,delayed previously,business,2427,no known savings,>=7,4,male single,none,2,life insurance,42,none,own,2,skilled,1,none,yes,0,0.1703479130867573,Auto-Approve
+52,no checking,12,existing paid,radio/tv,1262,<100,1<=X<4,3,male single,none,2,car,25,none,own,1,skilled,1,none,yes,0,0.11735089864809788,Auto-Approve
+542,<0,30,existing paid,furniture/equipment,6350,no known savings,>=7,4,male single,none,4,life insurance,31,none,own,1,skilled,1,none,yes,1,0.4252495076419011,Human Review
+423,no checking,21,delayed previously,furniture/equipment,1591,100<=X<500,4<=X<7,4,male single,none,3,real estate,34,none,own,2,high qualif/self emp/mgmt,1,none,yes,0,0.17109311204463667,Auto-Approve

@@ -1,63 +1,94 @@
 {
-  "declined_applicant": {
-    "applicant_id": 37,
-    "calibrated_default_risk": 0.7451746813946346,
-    "underwriting_disposition": "DECLINED",
-    "top_adverse_reasons": [
+  "declined": {
+    "applicant_id": 570,
+    "default_probability": 0.7402344918605875,
+    "decision": "Auto-Decline",
+    "top_risk_factors": [
       {
-        "factor_code": "duration",
-        "feature_value": 2.3056855566567815,
-        "shap_impact": 0.7954630851745605,
-        "regulatory_disclosure_statement": "Duration of requested loan term is excessively long relative to risk profile."
+        "feature": "checking_status",
+        "value": "<0",
+        "shap": 0.720311164855957,
+        "text": "Checking account status: overdrawn (below 0 DM)"
       },
       {
-        "factor_code": "checking_status_no_checking",
-        "feature_value": 0.0,
-        "shap_impact": 0.4340616762638092,
-        "regulatory_disclosure_statement": "Status of checking account is low, overdrawn, or absent."
+        "feature": "housing",
+        "value": "rent",
+        "shap": 0.45308905839920044,
+        "text": "Housing situation: rent"
       },
       {
-        "factor_code": "credit_amount",
-        "feature_value": 0.4185855930994574,
-        "shap_impact": 0.4044024348258972,
-        "regulatory_disclosure_statement": "Requested credit amount is high relative to borrower repayment capacity."
+        "feature": "employment",
+        "value": "<1",
+        "shap": 0.37451136112213135,
+        "text": "Time in present employment: less than 1 year"
       },
       {
-        "factor_code": "checking_status_lt_0",
-        "feature_value": 1.0,
-        "shap_impact": 0.23026496171951294,
-        "regulatory_disclosure_statement": "Status of checking account is low, overdrawn, or absent."
+        "feature": "duration",
+        "value": 24,
+        "shap": 0.3078257143497467,
+        "text": "Length of the requested loan: 24 months"
       }
     ]
   },
-  "borderline_applicant": {
-    "applicant_id": 3,
-    "calibrated_default_risk": 0.46634310501831433,
-    "underwriting_disposition": "UNDERWRITER REVIEW",
-    "top_adverse_reasons": [
+  "review": {
+    "applicant_id": 112,
+    "default_probability": 0.3145037957870735,
+    "decision": "Human Review",
+    "top_risk_factors": [
       {
-        "factor_code": "credit_history_no_credits_all_paid",
-        "feature_value": 1.0,
-        "shap_impact": 0.43723928928375244,
-        "regulatory_disclosure_statement": "Adverse credit history or past delinquency on existing obligations."
+        "feature": "housing",
+        "value": "rent",
+        "shap": 0.290901243686676,
+        "text": "Housing situation: rent"
       },
       {
-        "factor_code": "checking_status_no_checking",
-        "feature_value": 0.0,
-        "shap_impact": 0.36501961946487427,
-        "regulatory_disclosure_statement": "Status of checking account is low, overdrawn, or absent."
+        "feature": "purpose",
+        "value": "new car",
+        "shap": 0.2783968448638916,
+        "text": "Purpose of the loan: new car"
       },
       {
-        "factor_code": "checking_status_lt_0",
-        "feature_value": 1.0,
-        "shap_impact": 0.2791762948036194,
-        "regulatory_disclosure_statement": "Status of checking account is low, overdrawn, or absent."
+        "feature": "savings_status",
+        "value": "<100",
+        "shap": 0.2490587681531906,
+        "text": "Savings balance category: below 100 DM"
       },
       {
-        "factor_code": "savings_status_lt_100",
-        "feature_value": 1.0,
-        "shap_impact": 0.2390809953212738,
-        "regulatory_disclosure_statement": "Insufficient liquid reserves or low balance in savings/investment accounts."
+        "feature": "checking_status",
+        "value": "0<=X<200",
+        "shap": 0.24812810122966766,
+        "text": "Checking account status: 0 to 199 DM"
+      }
+    ]
+  },
+  "approved": {
+    "applicant_id": 877,
+    "default_probability": 0.11887345248700983,
+    "decision": "Auto-Approve",
+    "top_risk_factors": [
+      {
+        "feature": "duration",
+        "value": 36,
+        "shap": 0.5021185874938965,
+        "text": "Length of the requested loan: 36 months"
+      },
+      {
+        "feature": "savings_status",
+        "value": "<100",
+        "shap": 0.19504010677337646,
+        "text": "Savings balance category: below 100 DM"
+      },
+      {
+        "feature": "installment_commitment",
+        "value": 4,
+        "shap": 0.15508513152599335,
+        "text": "Instalment rate band relative to disposable income: 4"
+      },
+      {
+        "feature": "credit_history",
+        "value": "existing paid",
+        "shap": 0.07598672062158585,
+        "text": "Credit history category: existing paid"
       }
     ]
   }

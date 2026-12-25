@@ -1,148 +1,133 @@
-"""
-Model Explainability Module using SHAP (SHapley Additive exPlanations).
-Generates global feature importance plots, beeswarm distribution charts,
-local waterfall explanation plots, and FCRA-compliant adverse action reasons.
+"""SHAP explanations, reported per original feature.
+
+One-hot encoding splits a feature such as checking_status into several columns. SHAP values
+are additive, so summing them over those columns gives one contribution per real feature.
+Without this, one feature can appear several times in the same applicant's reasons.
 """
 
-from typing import List, Dict, Any, Tuple
+from contextlib import contextmanager
+
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
 import shap
 
-from src.config import FEATURE_ADVERSE_ACTION_MAP
+from src.config import REASON_TEMPLATES, VALUE_LABELS
+from src.preprocessing import encode, encoded_columns
+
+
+@contextmanager
+def _keep_interactive():
+    """Undo shap's plt.ioff(), which would hide every later plot in a notebook."""
+    before = plt.isinteractive()
+    try:
+        yield
+    finally:
+        plt.interactive(before)
+
+
+def reason_text(feature: str, value) -> str:
+    """Plain-language statement of one feature value."""
+    return REASON_TEMPLATES[feature].format(value=VALUE_LABELS.get(feature, {}).get(value, value))
 
 
 class CreditRiskExplainer:
-    """
-    Wraps SHAP TreeExplainer for credit risk decision audits,
-    providing global macro insights and local applicant-level explanations.
-    """
+    """Explain a fitted pipeline whose final step is a tree ensemble."""
 
-    def __init__(self, model: Any, feature_names: List[str]):
-        self.model = model
-        self.feature_names = feature_names
-        self.explainer = shap.TreeExplainer(model)
-        self.shap_values_raw = None
-        self.shap_values_pos = None  # Class 1 (Default risk)
-        self.expected_value_pos = None
+    def __init__(self, pipeline):
+        self.pipeline = pipeline
+        self.model = pipeline.named_steps["model"]
+        self.columns = encoded_columns(pipeline)
+        self.tree_explainer = shap.TreeExplainer(self.model)
 
-    def compute_shap_values(self, X: pd.DataFrame):
-        """Computes SHAP values on dataset X."""
-        self.shap_values_raw = self.explainer(X)
+    def explain(self, X_raw: pd.DataFrame) -> "CreditRiskExplainer":
+        X_enc = encode(self.pipeline, X_raw)
+        values = self.tree_explainer.shap_values(X_enc)
+        base = np.ravel(self.tree_explainer.expected_value)
+        if isinstance(values, list):
+            values = values[1]
+        elif values.ndim == 3:
+            values = values[:, :, 1]
+        n = len(X_raw)
+        base_values = np.full(n, float(base[-1]))  # last entry = default class
 
-        # Handle different SHAP output formats across model types / versions
-        if len(self.shap_values_raw.shape) == 3:
-            # Multi-class output (samples, features, classes) -> extract class 1 (default)
-            self.shap_values_pos = self.shap_values_raw[:, :, 1]
-            self.expected_value_pos = self.explainer.expected_value[1]
+        # Per encoded column: used for the beeswarm plot, which needs numeric values.
+        self.encoded = shap.Explanation(
+            values, base_values, X_enc, feature_names=[label for _, label in self.columns]
+        )
+        # Per original feature: used for everything else.
+        grouped = pd.DataFrame(values, columns=[f for f, _ in self.columns]).T.groupby(level=0, sort=False).sum().T
+        raw = X_raw[list(grouped.columns)]
+        self.grouped = shap.Explanation(
+            grouped.to_numpy(), base_values, raw.to_numpy(dtype=object), feature_names=list(grouped.columns)
+        )
+        return self
+
+    def global_importance(self) -> pd.Series:
+        """Mean |SHAP value| per original feature, in descending order."""
+        return pd.Series(
+            np.abs(self.grouped.values).mean(axis=0), index=self.grouped.feature_names
+        ).sort_values(ascending=False)
+
+    def additivity_error(self, X_raw: pd.DataFrame) -> float:
+        """Largest gap between (base value + SHAP values) and the model's actual output."""
+        X_enc = encode(self.pipeline, X_raw)
+        total = self.grouped.values.sum(axis=1) + self.grouped.base_values
+        name = type(self.model).__name__
+        if name == "XGBClassifier":
+            output = self.model.predict(X_enc, output_margin=True)
+        elif name == "LGBMClassifier":
+            output = self.model.predict(X_enc, raw_score=True)
         else:
-            self.shap_values_pos = self.shap_values_raw
-            ev = self.explainer.expected_value
-            self.expected_value_pos = ev[1] if isinstance(ev, (list, np.ndarray)) else ev
+            output = self.model.predict_proba(X_enc)[:, 1]
+        return float(np.abs(total - output).max())
 
-        return self.shap_values_pos
+    # --- plots ---------------------------------------------------------------
+    def plot_importance(self, save_path=None):
+        importance = self.global_importance()[::-1]
+        fig, ax = plt.subplots(figsize=(8, 5.5))
+        ax.barh(importance.index, importance.values, color="#2b5b84")
+        ax.set(title="Global feature importance", xlabel="Mean |SHAP value|")
+        return self._finish(fig, save_path)
 
-    def get_global_feature_importance(self) -> pd.DataFrame:
-        """
-        Returns a sorted DataFrame of global mean absolute SHAP values per feature.
-        """
-        if self.shap_values_pos is None:
-            raise RuntimeError("SHAP values have not been computed yet. Call compute_shap_values().")
+    def plot_beeswarm(self, save_path=None, max_display=15):
+        shap.plots.beeswarm(self.encoded, max_display=max_display, show=False)
+        plt.title("Effect of each encoded feature on default risk")
+        return self._finish(plt.gcf(), save_path)
 
-        mean_abs = np.mean(np.abs(self.shap_values_pos.values), axis=0)
-        df_importance = pd.DataFrame({
-            "feature": self.feature_names,
-            "mean_abs_shap": mean_abs
-        }).sort_values(by="mean_abs_shap", ascending=False).reset_index(drop=True)
-        return df_importance
+    def plot_waterfall(self, i, title, save_path=None):
+        with _keep_interactive():
+            shap.plots.waterfall(self.grouped[i], max_display=10, show=False)
+        plt.title(title)
+        return self._finish(plt.gcf(), save_path)
 
-    def plot_global_summary_bar(self, save_path: str, max_display: int = 15):
-        """Plots global feature importance bar chart."""
-        plt.figure(figsize=(10, 7))
-        shap.plots.bar(self.shap_values_pos, max_display=max_display, show=False)
-        plt.title("Global Macro Default Risk Drivers (Mean |SHAP Value|)", fontsize=13, fontweight="bold")
-        plt.tight_layout()
-        plt.savefig(save_path, dpi=300)
-        plt.close()
-
-    def plot_global_beeswarm(self, save_path: str, max_display: int = 15):
-        """Plots beeswarm distribution chart showing feature value impact on default risk."""
-        plt.figure(figsize=(11, 8))
-        shap.plots.beeswarm(self.shap_values_pos, max_display=max_display, show=False)
-        plt.title("SHAP Beeswarm: Feature Value Impact on Credit Default Risk", fontsize=13, fontweight="bold")
-        plt.tight_layout()
-        plt.savefig(save_path, dpi=300)
-        plt.close()
-
-    def plot_local_waterfall(
-        self,
-        applicant_idx: int,
-        save_path: str,
-        applicant_label: str = "",
-        max_display: int = 10
-    ):
-        """
-        Generates and saves a local waterfall plot explaining a single loan applicant.
-        """
-        plt.figure(figsize=(10, 6))
-        explanation_item = self.shap_values_pos[applicant_idx]
-        shap.plots.waterfall(explanation_item, max_display=max_display, show=False)
-        title_suffix = f" - {applicant_label}" if applicant_label else f" (Applicant #{applicant_idx})"
-        plt.title(f"Underwriting Rationale: SHAP Waterfall Plot{title_suffix}", fontsize=12, fontweight="bold")
-        plt.tight_layout()
-        plt.savefig(save_path, dpi=300)
-        plt.close()
-
-    def generate_adverse_action_notice(
-        self,
-        applicant_idx: int,
-        applicant_features: pd.Series,
-        calibrated_prob: float,
-        top_n: int = 4
-    ) -> Dict[str, Any]:
-        """
-        Generates a regulatory-compliant Adverse Action Notice for a declined applicant
-        by extracting the top positive SHAP contributors pushing default log-odds upwards.
-        """
-        shap_vals = self.shap_values_pos[applicant_idx].values
-        feat_names = self.feature_names
-
-        # Filter features that increased default risk (SHAP > 0)
-        risk_drivers = []
-        for name, val, f_val in zip(feat_names, shap_vals, applicant_features.values):
-            if val > 0:
-                risk_drivers.append((name, float(val), f_val))
-
-        # Sort by largest positive SHAP impact
-        risk_drivers.sort(key=lambda x: x[1], reverse=True)
-        top_factors = risk_drivers[:top_n]
-
-        disclosed_reasons = []
-        for feat, shap_val, feat_val in top_factors:
-            # Map root feature to regulatory disclosure notice
-            root_feat = feat.split("_")[0]
-            for mapped_key, disclosure in FEATURE_ADVERSE_ACTION_MAP.items():
-                if mapped_key in feat:
-                    root_feat = mapped_key
-                    break
-            
-            reason_text = FEATURE_ADVERSE_ACTION_MAP.get(
-                root_feat,
-                f"Adverse indicator associated with factor '{feat}'."
+    def plot_force(self, i, save_path=None):
+        e = self.grouped[i]
+        with _keep_interactive():
+            shap.force_plot(
+                e.base_values, e.values, e.data, feature_names=e.feature_names,
+                matplotlib=True, show=False, text_rotation=20, contribution_threshold=0.08,
             )
-            disclosed_reasons.append({
-                "factor_code": feat,
-                "feature_value": float(feat_val) if isinstance(feat_val, (int, float, np.number)) else str(feat_val),
-                "shap_impact": float(shap_val),
-                "regulatory_disclosure_statement": reason_text
-            })
+        return self._finish(plt.gcf(), save_path)
 
-        notice = {
-            "applicant_id": int(applicant_idx),
-            "calibrated_default_risk": float(calibrated_prob),
-            "underwriting_disposition": "DECLINED" if calibrated_prob >= 0.50 else "UNDERWRITER REVIEW",
-            "top_adverse_reasons": disclosed_reasons
-        }
-        return notice
+    @staticmethod
+    def _finish(fig, save_path):
+        if save_path:
+            fig.savefig(save_path, dpi=150, bbox_inches="tight")
+        return fig
 
+    # --- reasons ---------------------------------------------------------------
+    def reasons(self, i, top_n=4, direction=1) -> list[dict]:
+        """Strongest features raising (direction=1) or lowering (-1) applicant i's risk."""
+        e = self.grouped[i]
+        order = np.argsort(-direction * e.values)
+        return [
+            {
+                "feature": e.feature_names[j],
+                "value": e.data[j],
+                "shap": float(e.values[j]),
+                "text": reason_text(e.feature_names[j], e.data[j]),
+            }
+            for j in order[:top_n]
+            if direction * e.values[j] > 0
+        ]
