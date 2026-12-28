@@ -13,6 +13,8 @@ from sklearn.metrics import (
     confusion_matrix,
     f1_score,
     precision_recall_curve,
+    precision_score,
+    recall_score,
     roc_auc_score,
     roc_curve,
 )
@@ -35,6 +37,8 @@ def threshold_metrics(y_true, prob, threshold) -> dict:
     tn, fp, fn, tp = confusion_matrix(y_true, pred, labels=[0, 1]).ravel()
     return {
         "Threshold": threshold,
+        "Precision": precision_score(y_true, pred, zero_division=0),
+        "Recall": recall_score(y_true, pred, zero_division=0),
         "F1": f1_score(y_true, pred, zero_division=0),
         "FPR (good denied)": fp / (fp + tn),
         "FNR (defaults missed)": fn / (fn + tp),
@@ -135,6 +139,28 @@ def fairness_audit(X_raw, y_true, prob, threshold) -> pd.DataFrame:
             "FNR (defaults missed)": m["FNR (defaults missed)"],
         }
     return pd.DataFrame(rows).T.rename_axis("Group")
+
+
+def plot_confusion(y_true, prob, thresholds, title="", save_path=None):
+    """Confusion matrix of one model at each threshold, side by side."""
+    labels = ["Good", "Default"]
+    fig, axes = plt.subplots(1, len(thresholds), figsize=(5.2 * len(thresholds), 4.4), squeeze=False)
+    for ax, t in zip(axes[0], thresholds):
+        pred = (np.asarray(prob) >= t).astype(int)
+        cm = confusion_matrix(y_true, pred, labels=[0, 1])
+        ax.imshow(cm, cmap="Blues", vmin=0, vmax=len(pred))
+        for (row, col), count in np.ndenumerate(cm):
+            kind = ("T" if row == col else "F") + ("P" if col else "N")
+            ax.text(col, row, f"{count}\n({kind})", ha="center", va="center", fontsize=14,
+                    color="white" if count > len(pred) / 2 else "black")
+        ax.set(xticks=[0, 1], yticks=[0, 1], xticklabels=labels, yticklabels=labels,
+               xlabel="Predicted", ylabel="Actual", title=f"Threshold {t:.2f}")
+        ax.grid(False)
+    fig.suptitle(title)
+    fig.tight_layout()
+    if save_path:
+        fig.savefig(save_path, dpi=150)
+    return fig
 
 
 def plot_roc_pr(y_true, probs: dict, save_path=None):

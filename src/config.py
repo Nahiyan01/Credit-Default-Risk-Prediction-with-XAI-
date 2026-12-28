@@ -4,7 +4,8 @@ import os
 from pathlib import Path
 
 # Tells joblib the core count, which it cannot detect on some Windows versions.
-os.environ.setdefault("LOKY_MAX_CPU_COUNT", str(os.cpu_count() or 1))
+# It only trusts a value below the total, so one core is left free.
+os.environ.setdefault("LOKY_MAX_CPU_COUNT", str(max(1, (os.cpu_count() or 2) - 1)))
 
 # --- Paths -------------------------------------------------------------------
 BASE_DIR = Path(__file__).resolve().parent.parent

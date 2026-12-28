@@ -46,6 +46,8 @@ def run_pipeline():
         print("\n", table.round(3).to_string())
 
     ev.plot_roc_pr(y_test, probs, FIGURES_DIR / "roc_pr_curves.png")
+    ev.plot_confusion(y_test, probs[champion], [0.5, threshold], f"Confusion matrix of {champion}",
+                      FIGURES_DIR / "confusion_matrix.png")
     ev.plot_model_comparison(ci, FIGURES_DIR / "model_comparison.png")
 
     champ_cal = calibrated[champion]
